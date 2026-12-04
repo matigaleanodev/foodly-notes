@@ -134,14 +134,12 @@ cmd /c gradlew.bat assembleDebug
 
 ## ⚙️ GitHub Actions
 
-The repository keeps operational workflows separated by responsibility:
+- `Validate` (`ci.yml`): lint, translation keys, tests and build on PRs to `dev` and `main` and on pushes to `dev`
+- `Branch policy`: checks the branch name and target of every PR
+- `build and deploy`: on pushes to `main` validates, deploys the web build to Firebase Hosting and, if the version is not on Google Play yet, the Android bundle; then creates the tag and GitHub Release
+- `Sync main to dev`: opens a `fix/sync-main-<sha>` PR into `dev` with auto-merge
 
-- `CI - Foodly Front`: runs lint, i18n validation, `npm run test:ci`, and `npm run build` on pull requests to `dev` and `main`
-- `Sync Dev From Main`: merges `main` back into `dev` on each push to `main` and can also be triggered manually
-- `Deploy Web - Firebase Hosting`: deploys the web build to Firebase Hosting on pushes to `main`
-- `Deploy Android - Google Play`: builds a signed Android App Bundle and publishes it to Google Play on pushes to `main`
-
-Android / Google Play release automation is intentionally kept out of the web deploy workflow and runs as its own pipeline with separate secrets and retries.
+Each version is published to Google Play only once. To retry a failed delivery use "Re-run failed jobs". A manual run from `main` publishes to `internal` unless another track is chosen, and only creates the release if it matches the configured one. Update the notes in `scripts/release/generate-play-release-notes.mjs` before each version.
 
 ---
 
@@ -155,7 +153,7 @@ Android / Google Play release automation is intentionally kept out of the web de
 - run `npm run test:ci`
 - run `npm run build`
 - verify the output in `www/`
-- merge or push the validated release branch into `main` so the web deploy workflow can run
+- merge the validated release branch into `main` through a `release/X.Y.Z` PR
 
 ### Mobile release
 
@@ -165,7 +163,7 @@ Android / Google Play release automation is intentionally kept out of the web de
 - run `npx cap copy android`
 - from `android/`, run `cmd /c gradlew.bat assembleDebug` at minimum to validate the native container
 - verify `versionName` and `versionCode` before publishing any signed artifact
-- keep Google Play publication in its own workflow, separate from web deploy
+- Google Play is published by its own jobs in `build and deploy`, separate from web deploy
 
 ---
 
