@@ -1,0 +1,221 @@
+name: build and deploy
+
+# Al integrar en main: valida el commit, publica la web en Firebase Hosting y, si la versión todavía
+# no está en Google Play, el bundle Android. Recién entonces crea el tag y la GitHub Release. La
+# ejecución manual desde main reintenta y permite elegir track y estado de Google Play.
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+    inputs:
+      google_play_track:
+        description: Google Play track override
+        required: false
+        default: internal
+      google_play_status:
+        description: Google Play status override
+        required: false
+        default: completed
+
+permissions:
+  contents: read
+
+concurrency:
+  group: foodly-notes-delivery
+  cancel-in-progress: false
+
+env:
+  PLAY_PACKAGE_NAME: io.matiasgaleano.foodlynotes
+  RELEASE_NOTES_DIR: distribution/whatsnew
+  GOOGLE_PLAY_TRACK: ${{ inputs.google_play_track || vars.GOOGLE_PLAY_TRACK || 'internal' }}
+  GOOGLE_PLAY_STATUS: ${{ inputs.google_play_status || vars.GOOGLE_PLAY_STATUS || 'completed' }}
+
+jobs:
+  validate:
+    if: github.repository == 'matigaleanodev/foodly-notes' && github.ref == 'refs/heads/main'
+    uses: ./.github/workflows/ci.yml
+
+  web-build:
+    needs: validate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci --no-audit --no-fund
+      - run: npm run build
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: web-${{ github.sha }}
+          path: www/
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 7
+
+  web-deploy:
+    needs: web-build
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: web-${{ github.sha }}
+          path: www
+      - name: Publicar en Firebase Hosting
+        env:
+          FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
+        run: npx --yes firebase-tools@15.39.0 deploy --only hosting
+
+  android-build:
+    needs: validate
+    runs-on: ubuntu-24.04
+    timeout-minutes: 30
+    env:
+      JAVA_VERSION: '21'
+      ANDROID_KEYSTORE_PATH: app/release.keystore
+    outputs:
+      skip_publish: ${{ steps.release_meta.outputs.skip_publish }}
+      published_here: ${{ steps.release_meta.outputs.published_here }}
+      release_name: ${{ steps.release_meta.outputs.release_name }}
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - name: Setup JDK 21
+        uses: actions/setup-java@cf277c60eb25467037889841efdb72551f06f6c3 # v4.9.1
+        with:
+          distribution: temurin
+          java-version: ${{ env.JAVA_VERSION }}
+          cache: gradle
+
+      - name: Validate required secrets
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        run: |
+          for secret_name in \
+            ANDROID_KEYSTORE_BASE64 \
+            ANDROID_KEYSTORE_PASSWORD \
+            ANDROID_KEY_ALIAS \
+            ANDROID_KEY_PASSWORD \
+            PLAY_SERVICE_ACCOUNT_JSON
+          do
+            if [ -z "${!secret_name}" ]; then
+              echo "Falta configurar el secret ${secret_name}"
+              exit 1
+            fi
+          done
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Compute Android release metadata
+        id: release_meta
+        env:
+          PLAY_SERVICE_ACCOUNT_JSON: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+        run: node scripts/release/compute-android-release.mjs
+
+      - name: Stop when release already exists on target track
+        if: ${{ steps.release_meta.outputs.skip_publish == 'true' }}
+        env:
+          VERSION_NAME: ${{ steps.release_meta.outputs.version_name }}
+        run: |
+          echo "La versión $VERSION_NAME ya existe en Google Play track $GOOGLE_PLAY_TRACK."
+          echo "skip_publish=true" >> "$GITHUB_ENV"
+
+      - name: Build Angular app
+        if: ${{ env.skip_publish != 'true' }}
+        run: npm run build
+
+      - name: Sync web assets and Android plugins
+        if: ${{ env.skip_publish != 'true' }}
+        run: npx cap sync android
+
+      - name: Restore Android signing keystore
+        if: ${{ env.skip_publish != 'true' }}
+        env:
+          ANDROID_KEYSTORE_BASE64: ${{ secrets.ANDROID_KEYSTORE_BASE64 }}
+        run: |
+          echo "$ANDROID_KEYSTORE_BASE64" | base64 --decode > "android/$ANDROID_KEYSTORE_PATH"
+
+      - name: Generate release notes
+        if: ${{ env.skip_publish != 'true' }}
+        env:
+          RELEASE_VERSION_NAME: ${{ steps.release_meta.outputs.version_name }}
+          RELEASE_REF: ${{ steps.release_meta.outputs.release_ref }}
+        run: node scripts/release/generate-play-release-notes.mjs
+
+      - name: Build signed Android App Bundle
+        if: ${{ env.skip_publish != 'true' }}
+        env:
+          ANDROID_KEYSTORE_PASSWORD: ${{ secrets.ANDROID_KEYSTORE_PASSWORD }}
+          ANDROID_KEY_ALIAS: ${{ secrets.ANDROID_KEY_ALIAS }}
+          ANDROID_KEY_PASSWORD: ${{ secrets.ANDROID_KEY_PASSWORD }}
+          ANDROID_VERSION_NAME: ${{ steps.release_meta.outputs.version_name }}
+          ANDROID_VERSION_CODE: ${{ steps.release_meta.outputs.version_code }}
+        run: |
+          cd android
+          chmod +x gradlew
+          ./gradlew bundleRelease
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: ${{ env.skip_publish != 'true' }}
+        with:
+          name: android-${{ github.sha }}
+          path: |
+            android/app/build/outputs/bundle/release/app-release.aab
+            distribution/whatsnew/
+          if-no-files-found: error
+          overwrite: true
+          retention-days: 30
+
+  android-publish:
+    needs: android-build
+    if: ${{ !cancelled() && needs.android-build.result == 'success' && needs.android-build.outputs.skip_publish != 'true' }}
+    runs-on: ubuntu-24.04
+    timeout-minutes: 15
+    permissions: {}
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          name: android-${{ github.sha }}
+      - uses: r0adkll/upload-google-play@e738b9dd8f2476ea806d921b64aacd24f34515a5 # v1.1.5
+        with:
+          serviceAccountJsonPlainText: ${{ secrets.PLAY_SERVICE_ACCOUNT_JSON }}
+          packageName: ${{ env.PLAY_PACKAGE_NAME }}
+          releaseFiles: android/app/build/outputs/bundle/release/app-release.aab
+          track: ${{ env.GOOGLE_PLAY_TRACK }}
+          status: ${{ env.GOOGLE_PLAY_STATUS }}
+          releaseName: ${{ needs.android-build.outputs.release_name }}
+          whatsNewDirectory: ${{ env.RELEASE_NOTES_DIR }}
+
+  # Solo se etiqueta un commit cuyo bundle llegó al track y estado configurados, ahora o antes.
+  release:
+    needs: [web-deploy, android-build, android-publish]
+    if: >-
+      !cancelled() && needs.web-deploy.result == 'success' && needs.android-build.result == 'success' &&
+      (needs.android-publish.result == 'success' || needs.android-build.outputs.published_here == 'true') &&
+      (!inputs.google_play_track || inputs.google_play_track == (vars.GOOGLE_PLAY_TRACK || 'internal')) &&
+      (!inputs.google_play_status || inputs.google_play_status == (vars.GOOGLE_PLAY_STATUS || 'completed'))
+    permissions:
+      contents: write
+      pull-requests: read
+    uses: ./.github/workflows/release.yml
