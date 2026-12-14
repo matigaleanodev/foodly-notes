@@ -215,7 +215,8 @@ ion-header {
   ion-back-button, ion-menu-button { --color: var(--foodly-brand-ink); }
 }
 :focus-visible { outline: 3px solid var(--ion-color-primary); outline-offset: 3px; }
-ion-button:focus-within, ion-checkbox:focus-within, ion-tab-button:focus-within {
+/* Foco solo por teclado: Ionic marca .ion-focused con la heurística de focus-visible. */
+ion-button.ion-focused, ion-checkbox.ion-focused {
   outline: 3px solid var(--ion-color-primary); outline-offset: 2px;
 }
 button, input { font: inherit; }
