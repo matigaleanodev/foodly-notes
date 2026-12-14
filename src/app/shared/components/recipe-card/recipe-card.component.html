@@ -4,10 +4,10 @@
     <h2 class="recipe-card-title">{{ recipe().title }}</h2>
   </button>
   <div class="recipe-card-actions">
-    <ion-button fill="clear" [color]="isFavorite() ? 'danger' : 'primary'" [attr.aria-label]="((isFavorite() ? 'xQuitarFavorito' : 'xAgregarFavorito') | translate) + ': ' + recipe().title" [attr.aria-pressed]="isFavorite()" (click)="toggleFavoriteState($event)">
+    <ion-button fill="clear" [color]="isFavorite() ? 'danger' : 'primary'" [attr.aria-label]="((isFavorite() ? 'xGuardada' : 'xGuardar') | translate) + ': ' + recipe().title" [attr.aria-pressed]="isFavorite()" (click)="toggleFavoriteState($event)">
       <ion-icon slot="start" name="heart" aria-hidden="true" />{{ (isFavorite() ? 'xGuardada' : 'xGuardar') | translate }}
     </ion-button>
-    <ion-button fill="clear" [attr.aria-label]="('xVerSimilares' | translate) + ': ' + recipe().title" (click)="toSimilarRecipes($event)">
+    <ion-button fill="clear" [attr.aria-label]="('xSimilares' | translate) + ': ' + recipe().title" (click)="toSimilarRecipes($event)">
       <ion-icon slot="start" name="repeat" aria-hidden="true" />{{ 'xSimilares' | translate }}
     </ion-button>
   </div>

@@ -105,4 +105,18 @@ describe('RecipeCardComponent (Vitest)', () => {
     expect(element.querySelectorAll('.recipe-card-actions ion-button')).toHaveLength(2);
   });
 
+  it('F-03: action names start with the visible text and keep the recipe title', () => {
+    const buttons = fixture.nativeElement.querySelectorAll('.recipe-card-actions ion-button') as NodeListOf<HTMLElement>;
+
+    buttons.forEach((button) => {
+      // Ionic mueve los atributos aria del host al <button> nativo de su shadow DOM.
+      const native = button.shadowRoot?.querySelector('button') ?? button;
+      const label = native.getAttribute('aria-label');
+      const visible = button.textContent?.trim() ?? '';
+      expect(visible).not.toBe('');
+      expect(label?.startsWith(visible)).toBe(true);
+      expect(label).toContain(recipeMock.title);
+    });
+  });
+
 });
