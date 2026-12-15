@@ -1,6 +1,6 @@
 import { inject, Injectable, signal } from '@angular/core';
 import { DailyRecipe, StoredDaily, isRecipeSummary } from '@recipes/models/daily-recipe.model';
-import { RecipeApiService } from '../recipe-api/recipe-api.service';
+import { RecipeApiService, RequestOptions } from '../recipe-api/recipe-api.service';
 import { NavService } from '@shared/services/nav/nav.service';
 import { firstValueFrom, from, map, switchMap } from 'rxjs';
 import { StorageService } from '@shared/services/storage/storage.service';
@@ -39,7 +39,8 @@ export class RecipeService {
     }
 
     try {
-      const recetas = await firstValueFrom(this._api.getDailyRecipes());
+      // Sin copia local la página muestra su propio estado de error con reintento: sin toast.
+      const recetas = await firstValueFrom(this._api.getDailyRecipes({ silent: !stored }));
       if (request !== this._dailyRequest) return;
       this.recipes.set(recetas);
       await this._storeDaily(recetas, lang);
@@ -54,8 +55,8 @@ export class RecipeService {
     }
   }
 
-  loadRecipeDetail(sourceId: number) {
-    return this._api.getRecipeDetail(sourceId);
+  loadRecipeDetail(sourceId: number, options?: RequestOptions) {
+    return this._api.getRecipeDetail(sourceId, options);
   }
 
   loadSimilarRecipes(sourceId: number) {
@@ -77,16 +78,16 @@ export class RecipeService {
     );
   }
 
-  refreshSimilarRecipes(sourceId: number) {
-    return this._api.getSimilarRecipes(sourceId);
+  refreshSimilarRecipes(sourceId: number, options?: RequestOptions) {
+    return this._api.getSimilarRecipes(sourceId, options);
   }
 
-  refreshRecipeDetail(sourceId: number) {
-    return this._api.getRecipeDetail(sourceId);
+  refreshRecipeDetail(sourceId: number, options?: RequestOptions) {
+    return this._api.getRecipeDetail(sourceId, options);
   }
 
-  refreshSearch(query: string) {
-    return this._api.getRecipesByQuery(query);
+  refreshSearch(query: string, options?: RequestOptions) {
+    return this._api.getRecipesByQuery(query, options);
   }
 
   searchRecipes(query: string) {

@@ -157,7 +157,7 @@ export class SimilarPage {
     this.errorStateKey.set(null);
 
     this._request = this._recipes
-      .refreshSimilarRecipes(sourceId)
+      .refreshSimilarRecipes(sourceId, { silent: showSkeleton })
       .pipe(
         finalize(() => {
           if (showSkeleton) {

@@ -119,7 +119,7 @@ export class SearchPage {
     this.isLoading.set(true);
     this.errorStateKey.set(null);
     return this._recipes
-      .refreshSearch(query)
+      .refreshSearch(query, { silent: true })
       .pipe(finalize(() => this.isLoading.set(false)))
       .subscribe({
         next: (recipes) => this.recipes.set(recipes),

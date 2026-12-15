@@ -16,10 +16,11 @@ export class ShoppingRecipesService {
   private requestVersion = 0;
 
   async sync() {
-    await firstValueFrom(this.refreshSync());
+    // Sin recetas en pantalla la página muestra su estado de error con reintento: sin toast.
+    await firstValueFrom(this.refreshSync(false, !this.recipes().length));
   }
 
-  refreshSync(force = false) {
+  refreshSync(force = false, silent = false) {
     const version = ++this.requestVersion;
     const favoritos = this.favorites.favorites();
     const ids = favoritos.map((f) => f.sourceId);
@@ -38,7 +39,7 @@ export class ShoppingRecipesService {
       return of(filtrados);
     }
 
-    return this.api.getIngredientsForRecipes(nuevosIds).pipe(
+    return this.api.getIngredientsForRecipes(nuevosIds, { silent }).pipe(
       map((nuevas) => {
         const result = force ? nuevas : [...filtrados, ...nuevas];
         if (version === this.requestVersion) this.recipes.set(result);

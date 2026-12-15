@@ -153,4 +153,13 @@ describe('HomePage (Vitest)', () => {
     expect(recipeServiceMock.loadDailyRecipes).toHaveBeenCalledTimes(1);
   });
 
+
+  it('F-05: a failed load shows the home-specific error message', async () => {
+    recipeServiceMock.loadDailyRecipes.mockRejectedValueOnce(new Error('daily failed'));
+
+    await component.loadRecipes();
+
+    expect(component.errorStateKey()).toBe('xErrorRecetasDelDia');
+    expect(component.isLoading()).toBe(false);
+  });
 });

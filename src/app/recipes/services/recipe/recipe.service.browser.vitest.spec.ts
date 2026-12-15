@@ -148,7 +148,7 @@ describe('RecipeService (Vitest)', () => {
       service.loadRecipeDetail(10).subscribe((value) => resolve(value));
     });
 
-    expect(apiMock.getRecipeDetail).toHaveBeenCalledWith(10);
+    expect(apiMock.getRecipeDetail).toHaveBeenCalledWith(10, undefined);
     expect(result).toEqual(detail);
   });
 
@@ -172,7 +172,7 @@ describe('RecipeService (Vitest)', () => {
       service.refreshSearch('pollo').subscribe((value) => resolve(value));
     });
 
-    expect(apiMock.getRecipesByQuery).toHaveBeenCalledWith('pollo');
+    expect(apiMock.getRecipesByQuery).toHaveBeenCalledWith('pollo', undefined);
     expect(result).toEqual(searchResults);
   });
 

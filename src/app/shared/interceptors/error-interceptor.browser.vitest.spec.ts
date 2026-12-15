@@ -1,5 +1,6 @@
 import { TestBed } from '@angular/core/testing';
 import {
+  HttpContext,
   HttpErrorResponse,
   HttpHandlerFn,
   HttpRequest,
@@ -7,7 +8,7 @@ import {
 import { TimeoutError, throwError } from 'rxjs';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
 
-import { errorInterceptor } from './error-interceptor';
+import { SKIP_ERROR_TOAST, errorInterceptor } from './error-interceptor';
 import { ToastrService } from '@shared/services/toastr/toastr.service';
 import { TranslateService } from '@shared/translate/translate.service';
 
@@ -110,4 +111,15 @@ describe('errorInterceptor (Vitest)', () => {
     },
   );
 
+
+  it('F-05: does not toast when the page shows its own error state', async () => {
+    const req = new HttpRequest('GET', '/test', { context: new HttpContext().set(SKIP_ERROR_TOAST, true) });
+    const next: HttpHandlerFn = () => throwError(() => new HttpErrorResponse({ status: 500, url: '/test' }));
+
+    await expect(
+      new Promise((_, reject) => interceptor(req, next).subscribe({ error: reject })),
+    ).rejects.toBeInstanceOf(HttpErrorResponse);
+
+    expect(toastrMock.danger).not.toHaveBeenCalled();
+  });
 });
