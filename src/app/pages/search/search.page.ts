@@ -24,6 +24,8 @@ import { TranslatePipe } from '@shared/translate/translate-pipe';
 import { finalize } from 'rxjs';
 import { TranslateService } from '@shared/translate/translate.service';
 
+import { HistoryBackDirective } from '@shared/directives/history-back.directive';
+
 @Component({
   selector: 'app-search',
   templateUrl: './search.page.html',
@@ -31,6 +33,7 @@ import { TranslateService } from '@shared/translate/translate.service';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
+    HistoryBackDirective,
     IonMenuButton,
     IonToolbar,
     IonBackButton,

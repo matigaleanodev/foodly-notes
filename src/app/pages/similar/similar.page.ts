@@ -36,6 +36,8 @@ import { TranslateService } from '@shared/translate/translate.service';
 import { RecipeCardSkeletonComponent } from '@shared/components/recipe-card-skeleton/recipe-card-skeleton.component';
 import { finalize, Subscription } from 'rxjs';
 
+import { HistoryBackDirective } from '@shared/directives/history-back.directive';
+
 @Component({
   selector: 'app-similar',
   templateUrl: './similar.page.html',
@@ -43,6 +45,7 @@ import { finalize, Subscription } from 'rxjs';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
+    HistoryBackDirective,
     IonFooter,
     IonRefresherContent,
     IonRefresher,

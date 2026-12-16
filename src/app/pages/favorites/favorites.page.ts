@@ -9,7 +9,6 @@ import {
   IonHeader,
   IonToolbar,
   IonButtons,
-  IonBackButton,
   IonMenuButton,
 } from '@ionic/angular';
 import { DailyRecipe } from '@recipes/models/daily-recipe.model';
@@ -27,7 +26,6 @@ import { RecipeCardSkeletonComponent } from '@shared/components/recipe-card-skel
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
-    IonBackButton,
     IonMenuButton,
     IonButtons,
     IonToolbar,

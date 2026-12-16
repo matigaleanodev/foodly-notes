@@ -43,6 +43,8 @@ import { RecipeSummaryComponent } from './components/recipe-summary/recipe-summa
 import { finalize, Subscription } from 'rxjs';
 import { TranslatePipe } from '@shared/translate/translate-pipe';
 
+import { HistoryBackDirective } from '@shared/directives/history-back.directive';
+
 @Component({
   selector: 'app-recipe',
   templateUrl: './recipe.page.html',
@@ -50,6 +52,7 @@ import { TranslatePipe } from '@shared/translate/translate-pipe';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
+    HistoryBackDirective,
     IonRefresherContent,
     IonRefresher,
     IonSpinner,
