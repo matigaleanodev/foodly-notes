@@ -1,0 +1,36 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Android 12+ (android:dataExtractionRules), igual politica para cloud-backup y
+  device-transfer. Solo se incluye el IndexedDB del WebView, donde
+  @ionic/storage-angular guarda FAVORITOS y SHOPPING_LIST (y theme, lang y la
+  receta diaria). Todo lo demas queda fuera por no estar incluido; se excluyen
+  ademas de forma explicita las rutas sensibles o regenerables del WebView.
+  Limite: el respaldo en la nube requiere Auto Backup activo del usuario; no se
+  verifico en dispositivo.
+-->
+<data-extraction-rules>
+    <cloud-backup>
+        <include domain="root" path="app_webview/Default/IndexedDB" />
+        <exclude domain="root" path="app_webview/Default/Cookies" />
+        <exclude domain="root" path="app_webview/Default/Session Storage" />
+        <exclude domain="root" path="app_webview/Default/Local Storage" />
+        <exclude domain="root" path="app_webview/Default/Cache" />
+        <exclude domain="root" path="app_webview/Default/Code Cache" />
+        <exclude domain="sharedpref" path="." />
+        <exclude domain="database" path="." />
+        <exclude domain="file" path="." />
+        <exclude domain="external" path="." />
+    </cloud-backup>
+    <device-transfer>
+        <include domain="root" path="app_webview/Default/IndexedDB" />
+        <exclude domain="root" path="app_webview/Default/Cookies" />
+        <exclude domain="root" path="app_webview/Default/Session Storage" />
+        <exclude domain="root" path="app_webview/Default/Local Storage" />
+        <exclude domain="root" path="app_webview/Default/Cache" />
+        <exclude domain="root" path="app_webview/Default/Code Cache" />
+        <exclude domain="sharedpref" path="." />
+        <exclude domain="database" path="." />
+        <exclude domain="file" path="." />
+        <exclude domain="external" path="." />
+    </device-transfer>
+</data-extraction-rules>

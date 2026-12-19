@@ -130,6 +130,10 @@ If the current shell resolves `gradlew.bat` incorrectly in PowerShell, run:
 cmd /c gradlew.bat assembleDebug
 ```
 
+### Backup
+
+`android:allowBackup` is enabled with a selective policy (`res/xml/backup_rules.xml` for Android 11 or lower, `res/xml/data_extraction_rules.xml` for Android 12+, cloud backup and device transfer). Only the WebView IndexedDB (`app_webview/Default/IndexedDB`) is backed up: `@ionic/storage-angular` stores favorites and the shopping list there, along with theme, language and the daily recipe, which share the same database. Everything else is excluded: cookies, Local/Session Storage, WebView cache, shared preferences, databases and files. Limits: cloud backup requires the user to have Android Auto Backup enabled, and restore on a new device has not been verified on a physical device.
+
 ---
 
 ## ⚙️ GitHub Actions
