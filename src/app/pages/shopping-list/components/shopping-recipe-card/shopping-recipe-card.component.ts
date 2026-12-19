@@ -11,11 +11,13 @@ import {
 import { ShoppingRecipe } from '@recipes/models/shopping-recipe.model';
 import { addIcons } from 'ionicons';
 import { arrowForward, cartOutline } from 'ionicons/icons';
+import { IngredientLinePipe } from '@recipes/ingredient-line';
 import { TranslatePipe } from '@shared/translate/translate-pipe';
+import { TranslateService } from '@shared/translate/translate.service';
 
 @Component({
   selector: 'app-shopping-recipe-card',
-  imports: [IonButton, IonIcon, IonCheckbox, TranslatePipe],
+  imports: [IonButton, IonIcon, IonCheckbox, TranslatePipe, IngredientLinePipe],
   templateUrl: './shopping-recipe-card.component.html',
   changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./shopping-recipe-card.component.scss'],
@@ -28,6 +30,7 @@ export class ShoppingRecipeCardComponent {
 
   readonly ingredients = computed(() => this.recipe().ingredients);
 
+  protected readonly language = inject(TranslateService).currentLang;
   private readonly _service = inject(ShoppingListService);
 
   constructor() {

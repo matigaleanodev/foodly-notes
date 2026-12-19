@@ -4,7 +4,7 @@ import { TranslatePipe } from '@shared/translate/translate-pipe';
 import { DailyRecipe } from '@recipes/models/daily-recipe.model';
 import { FavoritesService } from '@shared/services/favorites/favorites.service';
 import { addIcons } from 'ionicons';
-import { heart, repeat } from 'ionicons/icons';
+import { arrowForward, heart, heartOutline, repeat } from 'ionicons/icons';
 
 @Component({
   selector: 'app-recipe-card',
@@ -15,6 +15,8 @@ import { heart, repeat } from 'ionicons/icons';
 })
 export class RecipeCardComponent {
   readonly recipe = input.required<DailyRecipe>();
+  /** Primera tarjeta visible: es candidata a LCP, se carga sin lazy y con prioridad alta. */
+  readonly priority = input(false);
 
   readonly toggleFavorite = output<DailyRecipe>();
   readonly similarRecipes = output<DailyRecipe>();
@@ -40,7 +42,9 @@ export class RecipeCardComponent {
 
   constructor() {
     addIcons({
+      arrowForward,
       heart,
+      heartOutline,
       repeat,
     });
   }

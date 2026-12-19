@@ -11,6 +11,8 @@ import { TranslatePipeStub } from '@shared/mocks/translate-pipe.mock';
 import { IonicStorageMock } from '@shared/mocks/ionic-storage.mock';
 import { Storage } from '@ionic/storage-angular';
 import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { Language } from '@shared/translate/language.model';
+import { TranslateService } from '@shared/translate/translate.service';
 
 describe('ShoppingRecipeCardComponent (Vitest)', () => {
   let component: ShoppingRecipeCardComponent;
@@ -80,6 +82,23 @@ describe('ShoppingRecipeCardComponent (Vitest)', () => {
 
   it('exposes recipe ingredients', () => {
     expect(component.ingredients()).toEqual(recipeMock.ingredients);
+  });
+
+  it('updates an amount label when the language changes without changing the ingredient', () => {
+    const ingredient = { ...recipeMock.ingredients[0], amount: 0.33333334, unit: 'cup' };
+    const translate = TestBed.inject(TranslateService);
+    fixture.componentRef.setInput('recipe', { ...recipeMock, ingredients: [ingredient] });
+
+    translate.setLanguage(Language.ES);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('ion-checkbox').textContent).toContain('⅓ taza');
+
+    translate.setLanguage(Language.EN);
+    fixture.detectChanges();
+    expect(fixture.nativeElement.querySelector('ion-checkbox').textContent).toContain('⅓ cup');
+    expect(component.ingredients()).toEqual([ingredient]);
+    expect(ingredient.amount).toBe(0.33333334);
+    expect(ingredient.unit).toBe('cup');
   });
 
   it('checks whether an ingredient is marked', () => {

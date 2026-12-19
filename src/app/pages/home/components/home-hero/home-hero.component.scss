@@ -1,12 +1,52 @@
 :host { display: block; }
-.hero-content { padding: 1.5rem 1.25rem; margin-bottom: 1rem; background: linear-gradient(90deg, var(--foodly-brand-start), var(--foodly-brand-end)); color: var(--foodly-brand-ink); }
-.hero-inner { max-width: 1160px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
-.hero-text { width: 100%; max-width: 680px; }
-p { margin: .5rem 0 1.25rem; line-height: 1.6; }
-form { display: flex; flex-wrap: wrap; gap: .5rem; }
-label { flex: 1; min-width: min(100%, 200px); }
-input { width: 100%; min-height: 48px; padding: .75rem 1rem; border: 2px solid #356c32; border-radius: 8px; color: #173419; background: #fff; }
-input::placeholder { color: #616161; opacity: 1; }
-input:focus-visible { outline-color: #173419; }
-.hero-illustration { width: 120px; height: 120px; display: none; }
-@media (min-width: 768px) { .hero-illustration { display: block; } }
+
+.hero-content {
+  background: var(--fn-brand-band);
+  color: var(--fn-on-bar);
+  margin-bottom: 1rem;
+  padding: 1rem var(--fn-page-gutter) 1.25rem;
+}
+
+.hero-inner {
+  max-width: calc(var(--fn-content-width) - 2 * var(--fn-page-gutter));
+  margin-inline: auto;
+  display: grid;
+  align-items: end;
+  gap: 1rem;
+}
+
+.hero-results h1 { font-size: clamp(2.125rem, 3.6vw, 3.25rem); }
+
+.hero-content:not(.hero-results) h1::before {
+  content: '';
+  display: block;
+  width: 2rem;
+  height: 3px;
+  margin-bottom: .375rem;
+  background: var(--fn-tab-indicator);
+}
+
+p { margin: .375rem 0 0; font-weight: 600; line-height: 1.5; }
+
+form { display: flex; align-items: stretch; gap: .5rem; }
+label { flex: 1; min-width: 0; }
+
+input {
+  width: 100%;
+  min-height: 48px;
+  padding: .625rem .75rem;
+  border: 1px solid var(--fn-field-border);
+  border-radius: var(--fn-radius-sm);
+  color: var(--fn-field-text);
+  background: var(--fn-field-bg);
+}
+
+input::placeholder { color: var(--fn-field-placeholder); opacity: 1; }
+form :focus-visible { outline-color: var(--fn-focus-on-bar); }
+form .foodly-button { box-shadow: inset 0 0 0 2px var(--fn-bar-ring); }
+
+@media (min-width: 768px) {
+  .hero-content { padding-block: 1.5rem; }
+  .hero-inner { grid-template-columns: minmax(0, 1fr) minmax(18rem, 42%); gap: 1.5rem; }
+  .hero-results .hero-inner { align-items: center; }
+}

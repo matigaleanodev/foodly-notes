@@ -1,0 +1,132 @@
+// Capa de tokens semánticos de Foodly Notes (--fn-*). Única hoja con valores de color:
+// componentes y global.scss solo consumen estos roles. Ionic se alimenta desde variables.scss.
+// Paleta MOCA: arena #E8DCC8, oliva #5E6B4E, rosa sandía #F2577C (reparto 60/30/10 en el tema claro).
+// Algunos roles usan variantes de la paleta para cumplir WCAG AA; ver el catálogo de tokens de la documentación privada.
+
+:root {
+  // Superficies y texto
+  --fn-bg: #e8dcc8; // 60 %: fondo de página
+  --fn-surface: #fff8e9; // tarjetas, listas, campos, tab bar
+  --fn-text: #1f2618;
+  --fn-text-muted: #5a5648; // 5,42:1 sobre arena
+  --fn-border: #7c7762; // borde de controles (≥ 3:1)
+  --fn-border-subtle: #d3cbb6; // separadores y bordes de tarjeta
+
+  // Barra superior y navegación (30 %)
+  --fn-bar-bg: #5e6b4e;
+  --fn-brand-band: linear-gradient(90deg, var(--fn-action), var(--fn-bar-bg));
+  --fn-band-divider: color-mix(in srgb, var(--fn-on-bar) 24%, transparent);
+  --fn-on-bar: #fff8e9; // 5,38:1 sobre la barra
+  --fn-focus-on-bar: #fff8e9;
+  --fn-bar-ring: var(--fn-on-bar); // aro de botones sobre la barra (el botón oliva casi iguala la barra)
+  --fn-tab-indicator: var(--fn-accent); // marca de la tab activa; no depende solo del color
+  --fn-nav-bg: var(--fn-brand-band);
+  --fn-nav-text: var(--fn-on-bar);
+  --fn-nav-active: var(--fn-on-bar);
+  --fn-nav-border: transparent;
+  --fn-nav-focus: var(--fn-on-bar);
+  --fn-menu-head-bg: var(--fn-brand-band);
+  --fn-menu-head-text: var(--fn-on-bar);
+
+  // Marca y acción
+  --fn-brand-text: #46523a; // oliva para texto e iconos: 6,13:1 sobre arena
+  --fn-action: #46523a; // botón primario
+  --fn-action-hover: #39432f;
+  --fn-on-action: #fff8e9;
+  --fn-action-edge: transparent;
+  --fn-focus: #46523a;
+
+  // Acento (10 %): el relleno rosa no sirve como texto; `accent-text` sí
+  --fn-accent: #f2577c;
+  --fn-on-accent: #1f2618; // 4,77:1 sobre el rosa
+  --fn-accent-text: #ad2249; // 5,00:1 sobre arena
+
+  // Campo de búsqueda sobre la barra
+  --fn-field-bg: var(--fn-surface);
+  --fn-field-text: var(--fn-text);
+  --fn-field-border: var(--fn-action);
+  --fn-field-placeholder: var(--fn-text-muted);
+
+  // Cuaderno de ingredientes (único conjunto, usado por receta y lista de compras)
+  --fn-paper: #f6e6c8;
+  --fn-paper-ink: #1f3a5f; // tinta azul; la comparación con oliva está en la documentación
+  --fn-paper-line: #b3c4bb;
+  --fn-paper-margin: var(--fn-accent);
+  --fn-paper-hole: #938665;
+  --fn-paper-border: var(--fn-border-subtle); // anillo de 1 px (box-shadow), sin alterar la maquetación
+  --fn-paper-check-bg: #ffffff;
+  --fn-paper-check-border: #526450;
+  --fn-paper-check: var(--fn-action);
+  --fn-paper-check-mark: var(--fn-on-action);
+
+  // Avisos (toast)
+  --fn-toast-bg: #1f2618;
+  --fn-toast-text: #fff8e9;
+
+  // Scrollbar
+  --fn-scroll: rgba(31, 38, 24, 0.35);
+  --fn-scroll-hover: rgba(31, 38, 24, 0.55);
+
+  // Radios (8 / 12 / 16 px; 999px y 50 % siguen siendo píldora y círculo), bordes y sombras
+  --fn-radius-sm: 8px;
+  --fn-radius-md: 12px;
+  --fn-radius-lg: 16px;
+  --fn-shadow-card: 0 0 0 1px var(--fn-border-subtle);
+  --fn-shadow-overlay: 0 4px 12px rgba(31, 38, 24, 0.28);
+  --fn-content-width: 72rem;
+  --fn-page-gutter: clamp(1rem, 3vw, 2rem);
+  --fn-skeleton: color-mix(in srgb, var(--fn-text) 14%, transparent);
+  --fn-paper-skeleton: color-mix(in srgb, var(--fn-paper-ink) 17%, transparent);
+}
+
+// Tema oscuro «Cuaderno de cocina de noche»: la arena pasa a ser la tinta, el oliva se oscurece y
+// el rosa queda como filo y texto de acento. Los reparos 60/30/10 del claro no se trasladan.
+:root.ion-palette-dark {
+  --fn-bg: #171a12; // oliva casi negro, cálido
+  --fn-surface: #252b20; // tarjetas, listas, tab bar
+  --fn-text: #e8dcc8; // la arena de MOCA como tinta
+  --fn-text-muted: #b5ad99;
+  --fn-border: #8b8d75; // 4,4:1 sobre la superficie
+  --fn-border-subtle: rgba(232, 220, 200, 0.16);
+
+  // Banda de marca: oliva profundo, más oscuro que la acción para que el botón se despegue de ella
+  --fn-bar-bg: #3d4832;
+  --fn-brand-band: linear-gradient(90deg, #2b3322, var(--fn-bar-bg));
+  --fn-on-bar: #f4ebd6;
+  --fn-focus-on-bar: #f4ebd6;
+  --fn-tab-indicator: var(--fn-accent);
+
+  --fn-brand-text: #a9b98b; // oliva claro para texto e iconos
+  --fn-action: #46523a; // oliva profundo de MOCA
+  --fn-action-hover: #566548;
+  --fn-on-action: #f4ebd6;
+  --fn-action-edge: #8e9a74; // contorno de los botones sólidos
+  --fn-focus: #c5d3a5;
+
+  --fn-accent-text: #ff8fa9;
+
+  --fn-field-bg: #1b2016;
+  --fn-field-border: #8e9a74;
+  --fn-field-placeholder: #b5ad99;
+
+  // Hoja nocturna: conserva la tinta azul, ahora clara
+  --fn-paper: #2e3528;
+  --fn-paper-ink: #a9c6f2;
+  --fn-paper-line: rgba(232, 220, 200, 0.16);
+  --fn-paper-margin: #f2577c;
+  --fn-paper-hole: #171a12;
+  --fn-paper-border: var(--fn-border-subtle);
+  --fn-paper-check-bg: #1b2016;
+  --fn-paper-check-border: #a9b98b;
+  --fn-paper-check: #a9b98b;
+  --fn-paper-check-mark: #171a12;
+
+  --fn-toast-bg: #e8dcc8;
+  --fn-toast-text: #1f2618;
+
+  --fn-scroll: rgba(232, 220, 200, 0.3);
+  --fn-scroll-hover: rgba(232, 220, 200, 0.5);
+
+  --fn-shadow-card: 0 0 0 1px var(--fn-border-subtle), 0 2px 6px rgba(0, 0, 0, 0.35);
+  --fn-shadow-overlay: 0 4px 14px rgba(0, 0, 0, 0.55);
+}

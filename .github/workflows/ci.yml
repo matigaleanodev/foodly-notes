@@ -1,39 +1,121 @@
-name: CI - Foodly Front
+name: Validate
 
+# Validación de los PR hacia dev y main, sin credenciales. En main la invoca build-and-deploy.yml
+# antes de publicar. `verify` es el check obligatorio: agrega el resultado de todos los jobs.
 on:
   pull_request:
-    branches:
-      - dev
-      - main
+    branches: [dev, main]
+    # `edited` vuelve a evaluar la política si cambia la base del PR.
+    types: [opened, synchronize, reopened, edited, ready_for_review]
+  workflow_call:
+  workflow_dispatch:
+
+permissions: {}
+
+concurrency:
+  group: ci-${{ github.workflow }}-${{ github.event_name == 'pull_request' && github.ref || github.run_id }}
+  cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  ci:
-    runs-on: ubuntu-latest
-
+  # Solo en PR; `verify` lo agrega, por lo que no hace falta exigirlo por separado.
+  branch-policy:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions:
+      contents: read
     steps:
-      - name: Checkout repository
-        uses: actions/checkout@v4
-
-      - name: Setup Node 24
-        uses: actions/setup-node@v4
+      # La política se evalúa con el código de la base del PR, no con el del PR.
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
-          node-version: 24
+          ref: ${{ github.event.pull_request.base.sha }}
+          fetch-depth: 0
+          persist-credentials: false
+      - name: Elegir el script de política
+        env:
+          HEAD_SHA: ${{ github.event.pull_request.head.sha }}
+        run: |
+          set -euo pipefail
+          path=.github/scripts/check-branch-policy.py
+          # Se usa la copia de la base; si todavía no la tiene, la de dev. La del PR solo sirve
+          # para el alta inicial, cuando ninguna rama protegida la contiene.
+          for ref in HEAD origin/dev "$HEAD_SHA"; do
+            if git cat-file -e "$ref:$path" 2>/dev/null; then
+              git show "$ref:$path" > "$RUNNER_TEMP/check-branch-policy.py"
+              echo "Política tomada de $ref" | tee -a "$GITHUB_STEP_SUMMARY"
+              exit 0
+            fi
+          done
+          echo 'No se encontró el script de política.'
+          exit 1
+      - name: Pruebas de la política
+        run: python3 "$RUNNER_TEMP/check-branch-policy.py" --self-test
+      - name: Política de ramas
+        run: python3 "$RUNNER_TEMP/check-branch-policy.py"
+
+  checks:
+    runs-on: ubuntu-24.04
+    timeout-minutes: 20
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          # release.mjs consulta origin/main y los tags.
+          fetch-depth: 0
+          persist-credentials: false
+      - uses: actions/setup-node@949feb2413d6458794dcd2491c4babbbce0c15c1 # v7.1.0
+        with:
+          node-version-file: .nvmrc
           cache: npm
-
-      - name: Install dependencies
-        run: npm ci
-
-      - name: Install Playwright Chromium
-        run: npx playwright install --with-deps chromium
-
-      - name: Run lint
+      - name: Revisión de dependencias nuevas
+        if: github.event_name == 'pull_request' && github.base_ref == 'dev'
+        uses: actions/dependency-review-action@bbc44d14a204704ccc493733616cd1e93a0321ec # v5.0.1
+        with:
+          show-openssf-scorecard: false
+      - name: Versión del release
+        if: github.event_name == 'pull_request' && startsWith(github.head_ref, 'release/')
+        env:
+          HEAD_REF: ${{ github.head_ref }}
+        run: node scripts/release.mjs check "$HEAD_REF"
+      - name: Pruebas de la automatización
+        run: |
+          node --test scripts/release.test.mjs
+          python3 .github/scripts/check-branch-policy.py --self-test
+      - name: Instalación reproducible
+        run: npm ci --no-audit --no-fund
+      - name: Lint
         run: npm run lint
-
-      - name: Run i18n check
+      - name: Claves de traducción
         run: npm run i18n:check
-
-      - name: Run tests
+      - name: Instalar Chromium para las pruebas
+        run: npx playwright install --with-deps chromium
+      - name: Tests
         run: npm run test:ci
-
-      - name: Build project
+      # Incluye la verificación de tipos de TypeScript y de las plantillas.
+      - name: Build
         run: npm run build
+      - name: Hash de la CSP
+        run: node scripts/check-csp-hash.mjs
+
+  verify:
+    needs: [branch-policy, checks]
+    # always(): con la ejecución cancelada falla en vez de quedar omitido, que cuenta como aprobado.
+    if: always()
+    runs-on: ubuntu-24.04
+    timeout-minutes: 5
+    permissions: {}
+    steps:
+      - name: Resultado de la validación
+        env:
+          EVENT: ${{ github.event_name }}
+          POLICY: ${{ needs.branch-policy.result }}
+          CHECKS: ${{ needs.checks.result }}
+        run: |
+          set -euo pipefail
+          echo "branch-policy: $POLICY · checks: $CHECKS"
+          [[ "$CHECKS" == success ]] || { echo 'Fallaron las verificaciones.'; exit 1; }
+          # Fuera de un PR la política no aplica y su job queda omitido.
+          if [[ "$EVENT" == pull_request || "$POLICY" != skipped ]]; then
+            [[ "$POLICY" == success ]] || { echo 'Falló la política de ramas.'; exit 1; }
+          fi

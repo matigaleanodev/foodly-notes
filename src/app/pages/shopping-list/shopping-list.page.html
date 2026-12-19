@@ -1,8 +1,5 @@
 <ion-header>
   <ion-toolbar class="foodly-notes-gradient">
-    <ion-buttons slot="start">
-      <ion-back-button defaultHref="/home" />
-    </ion-buttons>
     <ion-buttons slot="end">
       <ion-menu-button />
     </ion-buttons>
@@ -25,16 +22,16 @@
       <button type="button" class="foodly-button" (click)="ionViewWillEnter()">{{ 'xReintentar' | translate }}</button>
     </div>
   }
-  <div class="masonry">
+  <div class="shopping-grid">
     @if (isLoading()) {
     @for (_item of skeletonCards; track $index) {
-    <div class="ion-padding-verical">
+    <div>
       <app-shopping-recipe-card-skeleton />
     </div>
     }
     } @else {
     @for (item of shoppingList(); track $index) {
-    <div class="ion-padding-verical">
+    <div>
       <app-shopping-recipe-card
         [recipe]="item.recipe"
         [shoppingState]="item.state"

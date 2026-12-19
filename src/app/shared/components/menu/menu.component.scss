@@ -2,89 +2,106 @@
   display: block;
 }
 
+ion-menu {
+  --background: var(--fn-surface);
+}
+
 .menu-header {
-  background: linear-gradient(
-    90deg,
-    var(--ion-color-primary),
-    var(--ion-color-secondary)
-  );
-  color: #fff;
-  padding: 1.25rem;
-  padding-top: calc(1.25rem + env(safe-area-inset-top));
+  background: var(--fn-menu-head-bg);
+  color: var(--fn-menu-head-text);
+  padding: calc(1rem + env(safe-area-inset-top)) 1rem .875rem;
 }
 
 .menu-header-inner {
   display: flex;
   align-items: center;
-  gap: 0.75rem;
+  gap: .75rem;
 }
 
 .menu-logo {
-  font-size: 2.1rem;
-  flex-shrink: 0;
+  flex: none;
+  font-size: 2rem;
 }
 
-.menu-header-text {
-  display: flex;
-  flex-direction: column;
-}
-
-.menu-header h1 {
+.menu-title {
   margin: 0;
-  font-size: 1.2rem;
-  font-weight: 600;
-  line-height: 1.2;
+  font: 700 1.875rem/1 var(--ion-font-family-secondary);
 }
 
-.menu-header p {
-  margin: 0;
-  font-size: 0.75rem;
-  opacity: 0.9;
+.menu-subtitle {
+  margin: .25rem 0 0;
+  font-size: .875rem;
+  line-height: 1.4;
 }
 
 ion-content {
-  --padding-top: 0.5rem;
-  --padding-bottom: 0.5rem;
+  --background: var(--fn-surface);
+  --padding-top: .5rem;
+  --padding-bottom: .75rem;
+  --padding-start: .5rem;
+  --padding-end: .5rem;
 }
 
 ion-list {
-  margin-bottom: 0.75rem;
   padding: 0;
+  background: transparent;
+}
+
+ion-list + ion-list {
+  margin-top: .625rem;
+  padding-top: .625rem;
+  border-top: 1px solid var(--fn-border-subtle);
 }
 
 ion-list-header {
   min-height: 32px;
-  padding-top: 0;
-  padding-bottom: 0;
+  padding-block: 0;
 }
 
 ion-list-header ion-label {
-  font-size: 0.75rem;
-  font-weight: 600;
-  text-transform: uppercase;
-  letter-spacing: 0.03em;
-  color: var(--ion-color-medium);
+  font-size: 1rem;
+  font-weight: 700;
 }
 
-/* ===== ITEMS ===== */
 ion-item {
-  --min-height: 44px;
+  --detail-icon-color: var(--fn-brand-text);
+  --detail-icon-opacity: 1;
+  --background: transparent;
+  --min-height: 48px;
+  --inner-border-width: 0;
+  --padding-start: .75rem;
+  --inner-padding-end: .75rem;
+  --border-radius: var(--fn-radius-sm);
 }
 
 ion-item ion-icon {
-  color: var(--ion-color-primary);
-  font-size: 1.2rem;
+  color: var(--fn-brand-text);
+  font-size: 1.25rem;
+  margin-inline-end: .75rem;
 }
 
 ion-item ion-label {
-  font-size: 0.95rem;
+  font-size: 1rem;
+  white-space: normal;
 }
 
 ion-item ion-note {
-  font-size: 0.75rem;
-  color: var(--ion-color-medium);
+  color: var(--fn-text-muted);
+  font-size: .875rem;
 }
 
-ion-toggle {
-  pointer-events: none;
+ion-item.is-current {
+  --background: color-mix(in srgb, var(--fn-accent-text) 8%, var(--fn-surface));
+  --color: var(--fn-accent-text);
+  font-weight: 700;
+}
+
+ion-item.is-current ion-icon {
+  color: var(--fn-accent-text);
+}
+
+ion-item.ion-focused,
+ion-item:focus-visible {
+  outline: 2px solid var(--fn-focus);
+  outline-offset: -3px;
 }

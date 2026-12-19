@@ -45,7 +45,7 @@ const semanticVersion = tagVersion ?? packageVersion;
 const versionName = `v${semanticVersion}`;
 const shortSha = githubSha.slice(0, 7);
 const releaseRef = tagVersion ? `tag:${githubRefName}` : `commit:${shortSha}`;
-const releaseName = versionName;
+const releaseName = `${versionName} (${shortSha})`;
 
 const semverMatch = semanticVersion.match(/^(\d+)\.(\d+)\.(\d+)$/);
 
@@ -62,17 +62,24 @@ const baseVersionCode = major * 10000 + minor * 100 + patch;
 
 const serviceAccount = JSON.parse(serviceAccountJson);
 const token = await getAccessToken(serviceAccount);
-const tracks = await getTracks(token, packageName, track);
+const tracks = await getTracks(token, packageName);
 const targetTrack = tracks.find((item) => item.track === track) ?? {
   releases: [],
 };
 const releases = targetTrack.releases ?? [];
 const existingRelease = releases.find(
-  (release) => release.name === releaseName,
+  (release) =>
+    release.name === versionName || release.name?.startsWith(`${versionName} (`),
 );
 
 if (existingRelease) {
+  if (existingRelease.name !== releaseName) {
+    console.log(
+      `::warning::${versionName} ya está en Google Play desde otro commit: no se sube ni se etiqueta.`,
+    );
+  }
   writeOutput("skip_publish", "true");
+  writeOutput("published_here", String(existingRelease.name === releaseName));
   writeOutput("release_name", releaseName);
   writeOutput("release_ref", releaseRef);
   writeOutput("version_name", versionName);
@@ -111,45 +118,31 @@ writeOutput("version_name", versionName);
 writeOutput("version_code", String(computedVersionCode));
 writeOutput("base_version_code", String(baseVersionCode));
 
-async function getTracks(accessToken, applicationId, targetTrack) {
-  const response = await fetch(
-    `https://androidpublisher.googleapis.com/androidpublisher/v3/applications/${applicationId}/tracks`,
-    {
-      headers: {
-        Authorization: `Bearer ${accessToken}`,
-      },
-    },
-  );
+async function getTracks(accessToken, applicationId) {
+  // Android Publisher v3 solo expone los tracks dentro de un edit, que se descarta sin confirmar.
+  const base = `https://androidpublisher.googleapis.com/androidpublisher/v3/applications/${applicationId}/edits`;
+  const request = async (url, method = "GET") => {
+    const response = await fetch(url, {
+      method,
+      headers: { Authorization: `Bearer ${accessToken}` },
+    });
 
-  if (response.status === 404) {
-    return [{ track: targetTrack, releases: [] }];
-  }
-
-  if (!response.ok) {
-    const fallbackResponse = await fetch(
-      `https://androidpublisher.googleapis.com/androidpublisher/v3/applications/${applicationId}/tracks/${targetTrack}`,
-      {
-        headers: {
-          Authorization: `Bearer ${accessToken}`,
-        },
-      },
-    );
-
-    if (fallbackResponse.status === 404) {
-      return [{ track: targetTrack, releases: [] }];
-    }
-
-    if (!fallbackResponse.ok) {
+    if (!response.ok) {
       throw new Error(
-        `Failed to fetch Google Play track data: ${fallbackResponse.status} ${await fallbackResponse.text()}`,
+        `Google Play ${method} ${url}: ${response.status} ${await response.text()}`,
       );
     }
 
-    return [await fallbackResponse.json()];
-  }
+    return method === "DELETE" ? null : response.json();
+  };
 
-  const body = await response.json();
-  return body.tracks ?? [];
+  const { id } = await request(base, "POST");
+
+  try {
+    return (await request(`${base}/${id}/tracks`)).tracks ?? [];
+  } finally {
+    await request(`${base}/${id}`, "DELETE");
+  }
 }
 
 async function getAccessToken(account) {

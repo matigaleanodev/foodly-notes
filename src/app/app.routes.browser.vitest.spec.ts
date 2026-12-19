@@ -16,4 +16,8 @@ describe('app routes (Vitest)', () => {
     expect(similarRoute).toBeDefined();
     expect(similarRoute?.resolve).toBeUndefined();
   });
+
+  it('F-09: shopping-list is declared once, inside the tabs', () => {
+    expect(routes.find((route) => route.path === 'shopping-list')).toBeUndefined();
+  });
 });

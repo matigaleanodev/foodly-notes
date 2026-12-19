@@ -1,6 +1,63 @@
-.recipe-card { display: flex; flex-direction: column; margin: 8px; border-radius: 14px; overflow: hidden; height: calc(100% - 16px); background: var(--ion-card-background, var(--ion-background-color)); }
-.recipe-open { flex-shrink: 0; width: 100%; padding: 0; border: 0; background: transparent; color: var(--ion-text-color); cursor: pointer; text-align: left; }
-.recipe-card-image { display: block; width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
-.recipe-card-title { padding: 1rem 1rem .5rem; margin: 0; font: 700 1.05rem/1.5 var(--ion-font-family); overflow-wrap: anywhere; }
-.recipe-card-actions { margin-top: auto; flex-shrink: 0; display: flex; flex-wrap: wrap; justify-content: space-between; padding: 0 .5rem .5rem; }
-.recipe-card-actions ion-button { margin: 0; min-height: 44px; font-size: .85rem; text-transform: none; }
+@use '../recipe-tile' as tile;
+
+:host { display: block; height: 100%; }
+.recipe-card { @include tile.frame; }
+
+.recipe-open {
+  position: relative;
+  flex-shrink: 0;
+  width: 100%;
+  padding: 0;
+  border: 0;
+  background: transparent;
+  color: var(--fn-text);
+  cursor: pointer;
+  text-align: start;
+}
+
+.recipe-open:focus-visible { outline-offset: -4px; }
+
+.recipe-open:focus-visible::after {
+  position: absolute;
+  inset: 0;
+  border: 2px solid var(--fn-surface);
+  box-shadow: inset 0 0 0 3px var(--fn-focus);
+  content: '';
+  pointer-events: none;
+}
+.recipe-card-image { @include tile.photo; object-fit: cover; }
+.recipe-card-title {
+  @include tile.title;
+  display: flex;
+  justify-content: space-between;
+  align-items: baseline;
+  gap: .5rem;
+  color: var(--fn-text);
+  overflow-wrap: anywhere;
+
+  span { min-width: 0; }
+  ion-icon { flex: none; font-size: 1rem; color: var(--fn-brand-text); }
+}
+.recipe-card-actions { @include tile.actions; }
+
+.recipe-card-actions ion-button {
+  margin: 0;
+  min-height: 44px;
+  --padding-start: .25rem;
+  --padding-end: .25rem;
+  font-size: .875rem;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.recipe-card-actions ion-button.ion-focused { outline-offset: -3px; }
+
+@media (hover: hover) {
+  .recipe-open:hover .recipe-card-title {
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+}
+
+.recipe-open:active .recipe-card-title { color: var(--fn-brand-text); }

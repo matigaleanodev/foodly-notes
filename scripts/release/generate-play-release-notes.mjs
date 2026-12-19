@@ -28,17 +28,17 @@ function buildNotes(locale) {
     "en-US": [
       `What's new in ${versionName}`,
       "",
-      "- Recipe card buttons now stay aligned at the bottom, regardless of title length.",
+      "- New olive look with a dark theme, a recipe notebook, and better accessibility and navigation.",
     ].join("\n"),
     "es-419": [
       `Novedades de ${versionName}`,
       "",
-      "- Los botones de las recetas quedan alineados al pie de cada tarjeta, independientemente del largo del título.",
+      "- Nuevo diseño en tonos oliva con tema oscuro, cuaderno de recetas y mejor accesibilidad y navegación.",
     ].join("\n"),
     "es-US": [
       `Novedades de ${versionName}`,
       "",
-      "- Los botones de las recetas quedan alineados al pie de cada tarjeta, independientemente del largo del título.",
+      "- Nuevo diseño en tonos oliva con tema oscuro, cuaderno de recetas y mejor accesibilidad y navegación.",
     ].join("\n"),
   };
 

@@ -1,5 +1,5 @@
 <ion-tabs>
-  <nav slot="bottom" [attr.aria-label]="'xNavegacionPrincipal' | translate">
+  <nav slot="bottom" id="tabs-nav" [attr.aria-label]="'xNavegacionPrincipal' | translate">
   <ion-tab-bar>
     @for (tab of tabs(); track $index) {
     <ion-tab-button [tab]="tab.path" [routerLink]="tab.path">

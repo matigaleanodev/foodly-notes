@@ -2,7 +2,7 @@ import { Component, computed, inject, resource, ChangeDetectionStrategy } from '
 import { RouterLink } from '@angular/router';
 import {
   IonContent,
-  IonListHeader,
+
   IonLabel,
   IonList,
   IonIcon,
@@ -27,6 +27,8 @@ import {
   shieldCheckmarkOutline,
 } from 'ionicons/icons';
 import { AppInfoService } from './service/app-info.service';
+import { HistoryBackDirective } from '@shared/directives/history-back.directive';
+
 @Component({
   selector: 'app-info',
   templateUrl: './info.page.html',
@@ -34,6 +36,7 @@ import { AppInfoService } from './service/app-info.service';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
+    HistoryBackDirective,
     IonMenuButton,
     IonBackButton,
     IonButtons,
@@ -43,7 +46,6 @@ import { AppInfoService } from './service/app-info.service';
     IonIcon,
     IonList,
     IonLabel,
-    IonListHeader,
     IonContent,
     TranslatePipe,
     RouterLink,

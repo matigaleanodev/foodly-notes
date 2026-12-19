@@ -1,5 +1,6 @@
 <ion-header>
   <ion-toolbar class="foodly-notes-gradient">
+    <ion-title class="home-wordmark">Foodly Notes</ion-title>
     <ion-buttons slot="end">
       <ion-menu-button />
     </ion-buttons>
@@ -12,19 +13,20 @@
   </ion-refresher>
   <app-home-hero (searchSubmit)="toSearchRecipe($event)" />
 
-  <ion-grid class="page-grid">
+  <ion-grid class="page-grid recipe-list">
     <ion-row>
       @if (isLoading()) {
       @for (_item of skeletonCards; track $index) {
-      <ion-col size="12" sizeSm="6" sizeMd="4" sizeLg="3">
+      <ion-col size="12" sizeSm="6" sizeMd="6" sizeLg="4" sizeXl="3">
         <app-recipe-card-skeleton />
       </ion-col>
       }
       } @else {
       @for (recipe of recipes(); track $index) {
-      <ion-col size="12" sizeSm="6" sizeMd="4" sizeLg="3">
+      <ion-col size="12" sizeSm="6" sizeMd="6" sizeLg="4" sizeXl="3">
         <app-recipe-card
           [recipe]="recipe"
+          [priority]="$first"
           (toggleFavorite)="toggleFavorite($event)"
           (similarRecipes)="toSimilarRecipes($event)"
           (recipeDetail)="toRecipeDetail($event)"

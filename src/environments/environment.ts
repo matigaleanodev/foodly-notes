@@ -1,5 +1,5 @@
 export const environment = {
   API_URL: 'https://api.foodlynotes.app/api',
-  appVersion: '1.2.1',
+  appVersion: '1.3.0',
   appStage: 'xVersionEstable',
 };

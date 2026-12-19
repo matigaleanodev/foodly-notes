@@ -3,7 +3,6 @@ import { Component, computed, DestroyRef, inject, OnInit, signal, ChangeDetectio
 import {
   IonContent,
   IonButtons,
-  IonBackButton,
   IonToolbar,
   IonHeader,
   IonMenuButton,
@@ -40,7 +39,6 @@ import { ShoppingRecipeCardSkeletonComponent } from './components/shopping-recip
     IonMenuButton,
     IonHeader,
     IonToolbar,
-    IonBackButton,
     IonButtons,
     IonContent,
     ShoppingRecipeCardComponent,

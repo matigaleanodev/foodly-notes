@@ -9,6 +9,8 @@ import {
 } from '@ionic/angular';
 import { TranslatePipe } from '@shared/translate/translate-pipe';
 
+import { HistoryBackDirective } from '@shared/directives/history-back.directive';
+
 @Component({
   selector: 'app-terms',
   templateUrl: './terms.page.html',
@@ -16,6 +18,7 @@ import { TranslatePipe } from '@shared/translate/translate-pipe';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
+    HistoryBackDirective,
     IonButtons,
     IonBackButton,
     IonContent,

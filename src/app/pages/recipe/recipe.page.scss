@@ -1,38 +1,57 @@
+@use 'hero-layout' as hero;
+
 ion-footer {
-  background: var(--ion-background-color);
-  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  background: var(--fn-surface);
+  border-top: 1px solid var(--fn-border-subtle);
   padding-bottom: env(safe-area-inset-bottom);
 }
 
-.recipe-loading-state {
-  min-height: 60vh;
-  display: grid;
-  place-items: center;
-  color: var(--ion-color-primary);
+ion-footer.is-hidden { display: none; }
+
+.recipe-loading-state { @include hero.grid; }
+.loading-copy { display: grid; gap: .5rem; }
+
+.loading-copy span, .loading-image {
+  display: block;
+  background: var(--fn-skeleton);
+  border-radius: var(--fn-radius-sm);
 }
 
-.recipe-status-banner {
-  margin: 1rem 0 0;
-  padding: 0.85rem 1rem;
-  border: 1px solid color-mix(in srgb, var(--ion-color-warning) 45%, transparent);
-  border-radius: 16px;
-  background: color-mix(in srgb, var(--ion-color-warning) 14%, var(--ion-background-color));
-  color: var(--ion-text-color);
-  font-size: 0.95rem;
-  line-height: 1.4;
+.loading-copy .loading-title { height: clamp(1.125rem, 2.9vw, 2.75rem); width: 85%; }
+.loading-copy .loading-title:nth-child(2) { width: 58%; }
+.loading-meta { height: 1rem; width: min(70%, 15rem); margin-block: .25rem; }
+.loading-actions { display: flex; gap: .5rem; }
+.loading-actions span { width: 6.5rem; height: 44px; }
+.loading-image { @include hero.media; }
+
+.recipe-body {
+  width: 100%;
+  padding-inline: calc(var(--fn-page-gutter) - var(--ion-grid-column-padding, 5px));
 }
 
-:host-context(.ion-color-dark) ion-footer {
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
-}
+.recipe-status-banner { margin: 1rem auto; max-width: 65ch; }
 
-ion-footer.is-hidden {
-  display: none;
-}
-
-.recipe-quick-info { padding: 0 1.25rem; }
-.recipe-quick-info p { line-height: 1.6; margin: 0 0 .5rem; }
+.recipe-quick-info p { line-height: 1.5; margin: 0 0 .75rem; font-weight: 600; }
 .recipe-jumps { display: flex; flex-wrap: wrap; gap: .5rem; }
-.recipe-jumps button { padding: .5rem 1rem; min-height: 44px; background: transparent; border: 1px solid var(--ion-color-primary); border-radius: 8px; color: var(--ion-color-primary); cursor: pointer; }
-.recipe-about { padding-block: .75rem; }
+
+.recipe-jumps button {
+  padding: .5rem .75rem;
+  min-height: 44px;
+  background: var(--fn-surface);
+  border: 1px solid var(--fn-border);
+  border-radius: var(--fn-radius-sm);
+  color: var(--fn-brand-text);
+  font-weight: 700;
+  cursor: pointer;
+}
+
+@media (hover: hover) {
+  .recipe-jumps button:hover {
+    background: color-mix(in srgb, var(--fn-brand-text) 8%, var(--fn-surface));
+    text-decoration: underline;
+    text-underline-offset: .2em;
+  }
+}
+
+.recipe-about { padding-block: .5rem; border-block-start: 1px solid var(--fn-border-subtle); }
 summary { min-height: 44px; padding-block: .5rem; font-weight: 700; cursor: pointer; }

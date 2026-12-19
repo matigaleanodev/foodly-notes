@@ -1,155 +1,104 @@
-/*
- * App Global CSS
- * ----------------------------------------------------------------------------
- * Put style rules here that you want to apply globally. These styles are for
- * the entire app and not just one component. Additionally, this file can be
- * used as an entry point to import other CSS/Sass files to be included in the
- * output CSS.
- * For more information on global stylesheets, visit the documentation:
- * https://ionicframework.com/docs/layout/global-stylesheets
- */
-@import url("https://fonts.googleapis.com/css2?family=Caveat:wght@400..700&family=Quicksand:wght@300..700&display=swap");
-/* Core CSS required for Ionic components to work properly */
-@import "@ionic/angular/css/core.css";
+@use './theme/settings-sheet';
+@use './theme/fonts';
 
-/* Basic CSS for apps built with Ionic */
+@import "@ionic/angular/css/core.css";
 @import "@ionic/angular/css/normalize.css";
 @import "@ionic/angular/css/structure.css";
 @import "@ionic/angular/css/typography.css";
 @import "@ionic/angular/css/display.css";
-
-/* Optional CSS utils that can be commented out */
 @import "@ionic/angular/css/padding.css";
 @import "@ionic/angular/css/float-elements.css";
 @import "@ionic/angular/css/text-alignment.css";
 @import "@ionic/angular/css/text-transformation.css";
 @import "@ionic/angular/css/flex-utils.css";
-
-/**
- * Ionic Dark Mode
- * -----------------------------------------------------
- * For more info, please see:
- * https://ionicframework.com/docs/theming/dark-mode
- */
-
-/* @import "@ionic/angular/css/palettes/dark.always.css"; */
 @import "@ionic/angular/css/palettes/dark.class.css";
-/* @import "@ionic/angular/css/palettes/dark.system.css"; */
 
-::-webkit-scrollbar {
-  width: 8px;
-  height: 8px;
-}
+@include settings-sheet.styles;
 
-::-webkit-scrollbar-track {
-  background: transparent;
-}
-
-::-webkit-scrollbar-thumb {
-  background-color: rgba(0, 0, 0, 0.25);
-  border-radius: 999px;
-}
-
-:root.ion-palette-dark ::-webkit-scrollbar-thumb {
-  background-color: rgba(255, 255, 255, 0.35);
-}
-
-::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(0, 0, 0, 0.4);
-}
-
-:root.ion-palette-dark ::-webkit-scrollbar-thumb:hover {
-  background-color: rgba(255, 255, 255, 0.55);
-}
-
-ion-toast {
-  --border-style: solid;
-  --border-width: 2px 2px 2px 2px;
-  --border-radius: 12px;
-  --border-color: var(--ion-color-light);
-  --box-shadow: -4px 3px 6px 0 rgba(0, 4, 25, 0.6);
-
-  color: var(--ion-color-primary-contrast);
-
-  left: auto !important;
-  right: 0.75rem !important;
-  top: 0.75rem !important;
-
-  max-width: 420px;
-
-  @media (max-width: 768px) {
-    max-width: none;
-    left: 0.25rem !important;
-    right: 0.25rem !important;
-    top: 0.25rem !important;
-  }
-}
+::-webkit-scrollbar { width: 8px; height: 8px; }
+::-webkit-scrollbar-track { background: transparent; }
+::-webkit-scrollbar-thumb { background: var(--fn-scroll); border-radius: 999px; }
+::-webkit-scrollbar-thumb:hover { background: var(--fn-scroll-hover); }
 
 h1 {
   margin: 0;
-
-  font-size: 2.5rem;
-  font-weight: 800;
-  line-height: 1.2;
-  font-family: var(--ion-font-family-secondary);
+  font: 700 clamp(2.25rem, 4.2vw, 3.75rem)/1.05 var(--ion-font-family-secondary);
+  overflow-wrap: anywhere;
 }
 
-ion-header {
-  box-shadow: none !important;
-}
+ion-header.header-md { box-shadow: none; }
 
 .foodly-notes-gradient {
-  --background: linear-gradient(
-    90deg,
-    var(--foodly-brand-start),
-    var(--foodly-brand-end)
-  );
+  --background: var(--fn-brand-band);
+  --color: var(--fn-on-bar);
+  border-bottom: 1px solid var(--fn-band-divider);
+
+  ion-back-button, ion-menu-button { --color: var(--fn-on-bar); }
+  :focus-visible { outline-color: var(--fn-focus-on-bar); }
+}
+
+.home-wordmark {
+  padding-inline: var(--fn-page-gutter);
+  font: 700 1.75rem/1 var(--ion-font-family-secondary);
+}
+
+.page-grid, .page-content {
+  max-width: var(--fn-content-width);
+  margin-inline: auto;
 }
 
 .gradient-header {
-  padding: 2.5rem 1.25rem 2rem;
-
-  background: linear-gradient(
-    90deg,
-    var(--foodly-brand-start),
-    var(--foodly-brand-end)
-  );
-
-  color: var(--foodly-brand-ink);
-
-  p {
-    margin-top: 0.4rem;
-
-    font-size: 0.95rem;
-    line-height: 1.4;
-    opacity: 0.9;
-  }
-}
-
-.page-grid {
-  max-width: 1200px;
-  margin: 0 auto;
-}
-
-.page-header {
-  padding: 2rem 1.25rem 1.25rem 4rem;
+  margin-bottom: 1rem;
+  padding: 1rem var(--fn-page-gutter) 1.25rem;
+  background: var(--fn-brand-band);
+  color: var(--fn-on-bar);
 }
 
 .page-header-inner {
-  max-width: 1200px;
-  margin: 0 auto;
+  max-width: calc(var(--fn-content-width) - 2 * var(--fn-page-gutter));
+  margin-inline: auto;
 }
 
 .page-header-subtitle {
-  margin-top: 0.25rem;
-  font-size: 0.9rem;
-  opacity: 0.9;
+  max-width: 58ch;
+  margin: .375rem 0 0;
+  font-size: 1rem;
+  line-height: 1.5;
 }
 
-.page-content {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 1.25rem 0;
+ion-grid.recipe-list {
+  --ion-grid-padding: 0;
+  --ion-grid-column-padding: 0;
+
+  width: 100%;
+  padding: 0 var(--fn-page-gutter) 1.5rem;
+
+  ion-row {
+    margin: -8px;
+    > ion-col { padding: 8px; }
+  }
+}
+
+.results-heading {
+  padding: 0 var(--fn-page-gutter) .75rem;
+  h2 { margin: 0 0 .25rem; font-size: 1.15rem; line-height: 1.35; overflow-wrap: anywhere; }
+  p { margin: 0; color: var(--fn-accent-text); font-weight: 700; }
+}
+
+.status-banner {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: .75rem;
+  padding: .75rem 1rem;
+  border-inline-start: 3px solid var(--fn-border);
+  border-radius: var(--fn-radius-sm);
+  background: var(--fn-surface);
+  color: var(--fn-text);
+  line-height: 1.5;
+
+  p { margin: 0; }
 }
 
 .neutral-footer {
@@ -157,95 +106,164 @@ ion-header {
   padding-bottom: env(safe-area-inset-bottom);
 
   .footer-content {
-    height: 40px;
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
-    span {
-      font-size: 12px;
-      color: var(--ion-text-color);
-      user-select: none;
-    }
+    display: grid;
+    min-height: 40px;
+    place-items: center;
+    font-size: .75rem;
+    color: var(--fn-text-muted);
   }
 }
 
-.legal-header {
-  box-shadow: 0 2px 6px rgba(0, 0, 0, 0.08);
+.legal-wrapper { max-width: 76ch; margin-inline: auto; padding: 1.5rem var(--fn-page-gutter) 2rem; }
+.legal-section { margin-block-end: 1.75rem; }
+.legal-section h2 { margin-block-end: .5rem; font-size: 1.125rem; font-weight: 700; }
+.legal-section p, .legal-section li { font-size: 1rem; line-height: 1.65; }
+.legal-section p { margin: 0; }
+.legal-section ul { margin: .5rem 0 0; padding-inline-start: 1.25rem; }
+.legal-section li { margin-block-end: .25rem; }
+
+ion-toast {
+  --start: auto;
+  --end: max(.75rem, env(safe-area-inset-right));
+  --width: min(calc(100% - 1.5rem), 420px);
+  --background: var(--fn-toast-bg);
+  --border-style: solid;
+  --border-width: 1px;
+  --border-radius: var(--fn-radius-md);
+  --border-color: var(--fn-border-subtle);
+  --box-shadow: var(--fn-shadow-overlay);
+  color: var(--fn-toast-text);
+
+  @media (max-width: 768px) {
+    --start: .5rem;
+    --end: .5rem;
+    --width: auto;
+  }
 }
 
-.legal-wrapper {
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 1.5rem 1.25rem 2rem;
-}
-
-.legal-section {
-  margin-bottom: 1.75rem;
-}
-
-.legal-section h2 {
-  margin-bottom: 0.5rem;
-  font-size: 1.05rem;
-  font-weight: 600;
-  color: var(--ion-text-color);
-}
-
-.legal-section p {
-  margin: 0;
-  font-size: 0.9rem;
-  line-height: 1.6;
-  color: var(--ion-text-color);
-}
-
-.legal-section ul {
-  margin: 0.5rem 0 0;
-  padding-left: 1.25rem;
-}
-
-.legal-section li {
-  margin-bottom: 0.25rem;
-  font-size: 0.9rem;
-  line-height: 1.5;
-  color: var(--ion-text-color);
-}
-
-.foodly-notes-gradient {
-  --color: var(--foodly-brand-ink);
-  ion-back-button, ion-menu-button { --color: var(--foodly-brand-ink); }
-}
-:focus-visible { outline: 3px solid var(--ion-color-primary); outline-offset: 3px; }
-ion-button:focus-within, ion-checkbox:focus-within, ion-tab-button:focus-within {
-  outline: 3px solid var(--ion-color-primary); outline-offset: 2px;
-}
 button, input { font: inherit; }
 button, a, ion-button { touch-action: manipulation; }
-.recipe-summary { color: var(--ion-text-color); max-width: 75ch; }
-.recipe-summary b, .recipe-summary strong { color: inherit; font-weight: 700; }
-.recipe-summary a { color: var(--ion-color-primary); text-decoration: underline; }
-.sr-only { position: absolute; width: 1px; height: 1px; padding: 0; margin: -1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; border: 0; }
-@media (prefers-reduced-motion: reduce) {
-  *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; scroll-behavior: auto !important; }
+
+.foodly-button {
+  min-height: 48px;
+  padding: .75rem 1rem;
+  border: 0;
+  border-radius: var(--fn-radius-sm);
+  background: var(--fn-action);
+  color: var(--fn-on-action);
+  box-shadow: inset 0 0 0 1px var(--fn-action-edge);
+  font-weight: 700;
+  cursor: pointer;
 }
 
-.foodly-button { background: #245e28; color: #fff; border: 0; border-radius: 8px; padding: .75rem 1rem; min-height: 48px; font-weight: 700; cursor: pointer; }
-.foodly-button:hover { background: #173f1a; }
-.results-heading { padding: 0 1.25rem; }
-.results-heading h2 { font-size: 1.15rem; overflow-wrap: anywhere; }
-.status-banner { padding: 1rem; }
-.page-header { padding-left: 1.25rem; }
-.desktop-nav { display: none; }
+@media (hover: hover) {
+  .foodly-button:hover { background: var(--fn-action-hover); }
+}
+
+.foodly-button:active { background: var(--fn-action-hover); }
+.foodly-button:disabled { opacity: .58; cursor: default; }
+
+.foodly-outline {
+  --border-radius: var(--fn-radius-sm);
+  --border-width: 1px;
+  --border-color: var(--fn-brand-text);
+  --color: var(--fn-brand-text);
+  --background-hover: var(--fn-brand-text);
+  --background-activated: var(--fn-brand-text);
+  --background-focused: var(--fn-brand-text);
+  --background-hover-opacity: .08;
+  --background-activated-opacity: .12;
+  --background-focused-opacity: .08;
+}
+
+.foodly-notes-gradient :is(ion-menu-button, ion-back-button)::part(native),
+.desktop-nav ion-menu-button::part(native) {
+  box-shadow: inset 0 0 0 1px currentColor;
+  border-radius: var(--fn-radius-sm);
+}
+
+.recipe-summary { color: var(--fn-text); max-width: 75ch; }
+.recipe-summary b, .recipe-summary strong { color: inherit; font-weight: 700; }
+.recipe-summary a { color: var(--fn-brand-text); text-decoration: underline; }
+
+:focus-visible {
+  outline: 3px solid var(--fn-focus);
+  outline-offset: 3px;
+}
+
+// Ionic only sets ion-focused for keyboard focus.
+ion-button.ion-focused, ion-checkbox.ion-focused {
+  outline: 3px solid var(--fn-focus);
+  outline-offset: 2px;
+}
+
+.sr-only {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+  border: 0;
+}
+
+.skip-link {
+  display: none;
+  position: absolute;
+  z-index: 10000;
+  inset-block-start: .5rem;
+  inset-inline-start: .5rem;
+  padding: .75rem 1rem;
+  border-radius: var(--fn-radius-sm);
+  background: var(--fn-surface);
+  color: var(--fn-text);
+  border: 2px solid var(--fn-focus);
+  font-weight: 700;
+  transform: translateY(-200%);
+}
+
+.skip-link:focus { transform: none; }
+
+@media (max-width: 1023.98px) {
+  ion-app:has(app-tabs:not(.ion-page-hidden)) .skip-link { display: block; }
+}
+
 ion-app { display: flex; flex-direction: column; }
 ion-router-outlet.app-outlet { position: relative; flex: 1; min-height: 0; }
+.desktop-nav { display: none; }
+
 @media (min-width: 1024px) {
-  .desktop-nav { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; padding: .5rem max(1.25rem, calc((100% - 1160px) / 2)); gap: .5rem 2rem; background: var(--ion-background-color); border-bottom: 1px solid var(--ion-color-medium); }
+  .desktop-nav {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    padding: .25rem max(var(--fn-page-gutter), calc((100% - var(--fn-content-width)) / 2 + var(--fn-page-gutter)));
+    gap: .5rem 2rem;
+    background: var(--fn-nav-bg);
+    border-bottom: 1px solid var(--fn-nav-border);
+  }
+
   .desktop-nav-links { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem 1rem; }
-  .desktop-nav a { color: var(--ion-text-color); padding: .75rem .25rem; min-height: 44px; text-decoration: none; }
-  .desktop-nav .active { color: var(--ion-color-primary); text-decoration: underline; text-underline-offset: .4rem; }
+  .desktop-nav a { color: var(--fn-nav-text); padding: .75rem .25rem; min-height: 44px; text-decoration: none; }
+  .desktop-nav .active { color: var(--fn-nav-active); font-weight: 700; text-decoration: underline; text-underline-offset: .45rem; }
+  .desktop-nav ion-menu-button { --color: var(--fn-nav-text); }
+  .desktop-nav :focus-visible { outline-color: var(--fn-nav-focus); }
   .desktop-nav .brand-link { font: 700 2rem var(--ion-font-family-secondary); }
   ion-header:has(.foodly-notes-gradient), ion-tabs > nav { display: none; }
 }
 
-.foodly-notes-gradient ion-back-button:focus-within,
-.foodly-notes-gradient ion-menu-button:focus-within { outline-color: var(--foodly-brand-ink); }
-.recipe-open:focus-visible { outline-offset: -4px; }
+@media (min-width: 1024px) and (hover: hover) {
+  .desktop-nav a:hover { text-decoration: underline; text-underline-offset: .45rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  // The preference must override individual component animations, including third-party styles.
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}

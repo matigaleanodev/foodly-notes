@@ -1,5 +1,6 @@
 import { Injectable, computed, inject } from '@angular/core';
-import { HttpClient, HttpParams } from '@angular/common/http';
+import { HttpClient, HttpContext, HttpParams } from '@angular/common/http';
+import { SKIP_ERROR_TOAST } from '@shared/interceptors/error-interceptor';
 import { concatMap, from, map, Observable, of, reduce, switchMap } from 'rxjs';
 
 import { DailyRecipe, isRecipeSummary } from '@recipes/models/daily-recipe.model';
@@ -17,6 +18,11 @@ interface RecipeSummaryResponse {
   image?: string | null;
 }
 
+/** `silent`: la pantalla muestra su propio estado de error con reintento, así que no se agrega un toast. */
+export interface RequestOptions {
+  silent?: boolean;
+}
+
 @Injectable({
   providedIn: 'root',
 })
@@ -32,13 +38,14 @@ export class RecipeApiService {
     return currentLang === Language.ES ? 'es' : 'en';
   });
 
-  getDailyRecipes(): Observable<DailyRecipe[]> {
+  getDailyRecipes(options?: RequestOptions): Observable<DailyRecipe[]> {
     return this.withReadyLanguage((lang) =>
       this.http
         .get<RecipeSummaryResponse[]>(`${this.baseUrl}/recipes/daily`, {
           params: {
             lang,
           },
+          context: this.context(options),
         })
         .pipe(
           map((recipes) =>
@@ -48,17 +55,21 @@ export class RecipeApiService {
     );
   }
 
-  getRecipeDetail(sourceId: number): Observable<RecipeDetail> {
+  getRecipeDetail(sourceId: number, options?: RequestOptions): Observable<RecipeDetail> {
     return this.withReadyLanguage((lang) =>
-      this.http.get<RecipeDetail>(`${this.baseUrl}/recipes/${sourceId}`, {
-        params: {
-          lang,
-        },
-      }),
+      this.http
+        .get<RecipeDetail>(`${this.baseUrl}/recipes/${sourceId}`, {
+          params: {
+            lang,
+          },
+          context: this.context(options),
+        })
+        // La API omite `image` cuando no hay una URL válida; el cliente exige string.
+        .pipe(map((recipe) => ({ ...recipe, image: recipe.image ?? '' }))),
     );
   }
 
-  getSimilarRecipes(sourceId: number): Observable<SimilarRecipe[]> {
+  getSimilarRecipes(sourceId: number, options?: RequestOptions): Observable<SimilarRecipe[]> {
     return this.withReadyLanguage((lang) =>
       this.http
         .get<RecipeSummaryResponse[]>(
@@ -67,6 +78,7 @@ export class RecipeApiService {
             params: {
               lang,
             },
+            context: this.context(options),
           },
         )
         .pipe(
@@ -77,7 +89,7 @@ export class RecipeApiService {
     );
   }
 
-  getIngredientsForRecipes(sourceIds: number[]): Observable<ShoppingRecipe[]> {
+  getIngredientsForRecipes(sourceIds: number[], options?: RequestOptions): Observable<ShoppingRecipe[]> {
     const uniqueIds = [...new Set(sourceIds)];
     const batches: number[][] = [];
     for (let offset = 0; offset < uniqueIds.length; offset += 20) {
@@ -89,13 +101,13 @@ export class RecipeApiService {
         this.http.post<ShoppingRecipe[]>(`${this.baseUrl}/recipes/ingredients`, {
           sourceIds: batch,
           lang,
-        }),
+        }, { context: this.context(options) }),
       ),
       reduce((recipes, batch) => [...recipes, ...batch], [] as ShoppingRecipe[]),
     ));
   }
 
-  getRecipesByQuery(query: string): Observable<SearchRecipe[]> {
+  getRecipesByQuery(query: string, options?: RequestOptions): Observable<SearchRecipe[]> {
     const q = query.trim();
     if (!q) {
       return of([]);
@@ -107,6 +119,7 @@ export class RecipeApiService {
       return this.http
         .get<RecipeSummaryResponse[]>(`${this.baseUrl}/recipes/search`, {
           params,
+          context: this.context(options),
         })
         .pipe(
           map((recipes) =>
@@ -114,6 +127,10 @@ export class RecipeApiService {
           ),
         );
     });
+  }
+
+  private context(options?: RequestOptions) {
+    return new HttpContext().set(SKIP_ERROR_TOAST, options?.silent ?? false);
   }
 
   private normalizeSummaries(recipes: unknown): DailyRecipe[] {

@@ -1,0 +1,49 @@
+@mixin styles {
+  ion-action-sheet.foodly-settings-sheet {
+    --background: var(--fn-surface);
+    --max-width: 28rem;
+    --button-color: var(--fn-text);
+    --color: var(--fn-text);
+
+    .action-sheet-container {
+      padding-inline: .5rem;
+    }
+
+    .action-sheet-group {
+      border: 1px solid var(--fn-border-subtle);
+      border-radius: var(--fn-radius-lg) var(--fn-radius-lg) 0 0;
+      box-shadow: var(--fn-shadow-overlay);
+    }
+
+    .action-sheet-group-cancel {
+      border-radius: 0;
+      box-shadow: none;
+      border-top: 0;
+    }
+
+    .action-sheet-title {
+      padding: .875rem 1rem .625rem;
+      border-bottom: 1px solid var(--fn-border-subtle);
+      font: 700 1.75rem/1.1 var(--ion-font-family-secondary);
+    }
+
+    .action-sheet-button {
+      min-height: 48px;
+    }
+
+    .action-sheet-button[aria-pressed="true"] {
+      --button-color: var(--fn-accent-text);
+      font-weight: 700;
+      box-shadow: inset 3px 0 var(--fn-accent-text);
+    }
+
+    .action-sheet-button[aria-pressed="true"]::after {
+      background: var(--fn-accent-text);
+      opacity: .08;
+    }
+
+    .action-sheet-button:focus-visible {
+      outline-offset: -4px;
+    }
+  }
+}

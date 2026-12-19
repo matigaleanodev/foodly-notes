@@ -7,6 +7,7 @@ import {
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { RecipeApiService } from './recipe-api.service';
+import { SKIP_ERROR_TOAST } from '@shared/interceptors/error-interceptor';
 import { TranslateService } from '@shared/translate/translate.service';
 import { Language } from '@shared/translate/language.model';
 import { environment } from '@env/environment';
@@ -96,6 +97,16 @@ describe('RecipeApiService (Vitest)', () => {
 
     expect(req.request.method).toBe('GET');
     req.flush({});
+  });
+
+  it('completes a missing image in the recipe detail', async () => {
+    let image: string | undefined = 'sin respuesta';
+    service.getRecipeDetail(11).subscribe((recipe) => (image = recipe.image));
+
+    const req = await expectAsyncRequest(`${environment.API_URL}/recipes/11?lang=en`);
+    req.flush({ sourceId: 11, title: 'Sin imagen' });
+
+    expect(image).toBe('');
   });
 
   it('gets similar recipes with lang', async () => {
@@ -277,4 +288,16 @@ describe('RecipeApiService (Vitest)', () => {
     request.flush([]);
   });
 
+
+  it('marks requests as silent only when the caller shows its own error state', async () => {
+    service.getRecipeDetail(5, { silent: true }).subscribe();
+    const silent = await expectAsyncRequest(`${environment.API_URL}/recipes/5?lang=en`);
+    expect(silent.request.context.get(SKIP_ERROR_TOAST)).toBe(true);
+    silent.flush({});
+
+    service.getRecipeDetail(5).subscribe();
+    const loud = await expectAsyncRequest(`${environment.API_URL}/recipes/5?lang=en`);
+    expect(loud.request.context.get(SKIP_ERROR_TOAST)).toBe(false);
+    loud.flush({});
+  });
 });

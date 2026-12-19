@@ -24,6 +24,8 @@ import { TranslatePipe } from '@shared/translate/translate-pipe';
 import { finalize } from 'rxjs';
 import { TranslateService } from '@shared/translate/translate.service';
 
+import { HistoryBackDirective } from '@shared/directives/history-back.directive';
+
 @Component({
   selector: 'app-search',
   templateUrl: './search.page.html',
@@ -31,6 +33,7 @@ import { TranslateService } from '@shared/translate/translate.service';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
+    HistoryBackDirective,
     IonMenuButton,
     IonToolbar,
     IonBackButton,
@@ -119,7 +122,7 @@ export class SearchPage {
     this.isLoading.set(true);
     this.errorStateKey.set(null);
     return this._recipes
-      .refreshSearch(query)
+      .refreshSearch(query, { silent: true })
       .pipe(finalize(() => this.isLoading.set(false)))
       .subscribe({
         next: (recipes) => this.recipes.set(recipes),

@@ -12,6 +12,7 @@ import {
   RefresherCustomEvent,
   IonHeader,
   IonToolbar,
+  IonTitle,
   IonButtons,
   IonMenuButton,
 } from '@ionic/angular';
@@ -26,13 +27,13 @@ import { RecipeCardSkeletonComponent } from '@shared/components/recipe-card-skel
 @Component({
   selector: 'app-home',
   templateUrl: './home.page.html',
-  styleUrls: ['./home.page.scss'],
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     IonMenuButton,
     IonButtons,
     IonToolbar,
+    IonTitle,
     IonHeader,
     IonRefresherContent,
     IonRefresher,
@@ -86,7 +87,7 @@ export class HomePage {
     try {
       await this._recipes.loadDailyRecipes();
     } catch {
-      if (request === this._request) this.errorStateKey.set('xErrorBusquedaRecetas');
+      if (request === this._request) this.errorStateKey.set('xErrorRecetasDelDia');
     } finally {
       if (request === this._request) this.isLoading.set(false);
     }

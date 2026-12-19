@@ -1,0 +1,21 @@
+@mixin grid {
+  display: grid;
+  gap: 1rem;
+  max-width: var(--fn-content-width);
+  margin-inline: auto;
+  padding: 1rem var(--fn-page-gutter);
+
+  @media (min-width: 768px) {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 52%);
+    align-items: center;
+    gap: clamp(1.25rem, 4vw, 3rem);
+    padding-block: 1.5rem;
+  }
+}
+
+@mixin media {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  border-radius: var(--fn-radius-md);
+}

@@ -70,7 +70,7 @@ describe('SearchPage (Vitest)', () => {
   });
 
   it('loads recipes from query params', () => {
-    expect(recipeServiceMock.refreshSearch).toHaveBeenCalledWith('pollo');
+    expect(recipeServiceMock.refreshSearch).toHaveBeenCalledWith('pollo', { silent: true });
     expect(component.recipes()).toEqual(recipesMock);
     expect(component.isLoading()).toBe(false);
     expect(component.errorStateKey()).toBeNull();
