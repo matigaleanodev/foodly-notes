@@ -23,6 +23,10 @@
             "value": "strict-origin-when-cross-origin"
           },
           {
+            "key": "Content-Security-Policy",
+            "value": "default-src 'self'; script-src 'self' 'sha256-LMY6wYoFV9I4wWzxaq1N/dTpl4iurQktw706UCHK3vM='; style-src 'self' 'unsafe-inline'; img-src 'self' data: https://img.spoonacular.com https://spoonacular.com; font-src 'self'; connect-src 'self' https://api.foodlynotes.app; object-src 'none'; base-uri 'self'; form-action 'self'; frame-ancestors 'none'"
+          },
+          {
             "key": "Cache-Control",
             "value": "no-cache"
           }

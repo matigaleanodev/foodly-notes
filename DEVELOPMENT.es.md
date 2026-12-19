@@ -177,6 +177,21 @@ La estructura principal del proyecto se organiza con:
 
 ---
 
+## 🔒 Content-Security-Policy
+
+Firebase Hosting la envía desde `firebase.json` (regla `**`, junto a los demás headers de seguridad). Orígenes permitidos:
+
+- `default-src 'self'`; `font-src 'self'`: las fuentes están autoalojadas.
+- `script-src 'self'` más el hash del único script inline que emite Angular para activar la hoja de CSS crítico (`data-beasties-media`). Es salida fija de Angular; tras actualizarlo hay que recalcularlo (sha256 del cuerpo del `<script>` en `www/index.html`) o la hoja queda en `media="print"`. Sin `unsafe-eval`.
+- `style-src 'self' 'unsafe-inline'`: los web components de Ionic y el CSS crítico inline escriben estilos inline.
+- `connect-src 'self' https://api.foodlynotes.app`: la API (`environment.prod`); `'self'` sirve assets como los íconos SVG.
+- `img-src 'self' data: https://img.spoonacular.com https://spoonacular.com`: las imágenes de recetas llegan de la API como URLs de Spoonacular (`img.spoonacular.com`; `spoonacular.com` cubre la ruta heredada `recipeImages`); `data:` se mantiene para los fondos SVG embebidos de Ionic.
+- `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`, `frame-ancestors 'none'` (misma intención que `X-Frame-Options: DENY`).
+
+Un host nuevo de imágenes o de API debe agregarse a la política. La app Android carga el bundle localmente (`https://localhost`), por lo que este header no aplica y no se agrega un `<meta>` CSP: no se verificó en el WebView y uno incorrecto rompería la app sin posibilidad de hotfix.
+
+---
+
 ## 📌 Notas
 
 - Las fuentes están autoalojadas: Quicksand variable (300-700) y Caveat (400-700), subset latin (cubre es-AR y en), en `src/assets/fonts/` y declaradas en `src/theme/fonts.scss`; sus licencias SIL OFL 1.1 son los `OFL-*.txt` de la misma carpeta. Para sumar un alfabeto, agregar su woff2 desde `@fontsource-variable/*` y un `@font-face` con `unicode-range`
