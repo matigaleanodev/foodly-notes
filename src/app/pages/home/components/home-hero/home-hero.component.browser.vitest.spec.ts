@@ -65,4 +65,15 @@ describe('HomeHeroComponent (Vitest browser)', () => {
     expect(fixture.nativeElement.querySelector('input').labels.length).toBe(1);
   });
 
+  it('F-20: native validation rejects whitespace-only searches with a message', () => {
+    const input = fixture.nativeElement.querySelector('input') as HTMLInputElement;
+
+    input.value = '   ';
+    expect(input.validity.patternMismatch).toBe(true);
+    expect(input.checkValidity()).toBe(false);
+    expect(input.title).toBe('xBuscaTuProximaReceta');
+
+    input.value = '  pasta ';
+    expect(input.checkValidity()).toBe(true);
+  });
 });

@@ -6,7 +6,7 @@
       <form role="search" [attr.aria-label]="'xBuscarRecetas' | translate" (submit)="$event.preventDefault(); onEnter()">
         <label>
           <span class="sr-only">{{ 'xBuscarRecetas' | translate }}</span>
-          <input type="search" maxlength="200" required [value]="query()" [placeholder]="'xBuscarRecetas' | translate" enterkeyhint="search" (input)="handleInput($event)" />
+          <input type="search" maxlength="200" required pattern=".*\S.*" [attr.title]="'xBuscaTuProximaReceta' | translate" [value]="query()" [placeholder]="'xBuscarRecetas' | translate" enterkeyhint="search" (input)="handleInput($event)" />
         </label>
         <button class="foodly-button" type="submit">{{ 'xBuscar' | translate }}</button>
       </form>
