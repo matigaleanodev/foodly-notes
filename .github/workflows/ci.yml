@@ -98,7 +98,8 @@ jobs:
 
   verify:
     needs: [branch-policy, checks]
-    if: ${{ !cancelled() }}
+    # always(): con la ejecución cancelada falla en vez de quedar omitido, que cuenta como aprobado.
+    if: always()
     runs-on: ubuntu-24.04
     timeout-minutes: 5
     permissions: {}
