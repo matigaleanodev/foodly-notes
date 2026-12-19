@@ -131,9 +131,12 @@ cmd /c gradlew.bat assembleDebug
 
 ## ⚙️ GitHub Actions
 
-- `Validate` (`ci.yml`): en PRs a `dev` y `main`, política de ramas (`branch-policy`) y lint, claves de traducción, tests y build (`checks`); `verify` agrega ambos resultados
+- `Validate` (`ci.yml`): en PRs a `dev` y `main`, política de ramas (job `branch-policy`) y lint, claves de traducción, tests y build (`checks`); `verify` agrega ambos resultados y es el check obligatorio
 - `build and deploy`: en pushes a `main` valida, publica la web en Firebase Hosting, comprueba que sirve ese build y, si la versión no está en Google Play, el bundle Android; después crea el tag y la GitHub Release
-- `Sync main to dev`: abre un PR `fix/sync-main-<sha>` hacia `dev` con auto-merge
+
+El despliegue web se autentica en Google Cloud con Workload Identity Federation (`google-github-actions/auth`, credenciales OIDC de corta vida; sin token ni clave almacenados) y `firebase-tools` las lee mediante `GOOGLE_APPLICATION_CREDENTIALS`. Requiere las variables del repositorio `FIREBASE_WIF_PROVIDER` (nombre completo del proveedor) y `FIREBASE_SERVICE_ACCOUNT` (email de una cuenta de servicio limitada a Firebase Hosting); sin ellas el job falla antes de publicar. Solo ese job tiene `id-token: write`.
+
+Las releases no sincronizan `main` con `dev` automáticamente: versión, lockfiles y notas del changelog se integran en `dev` antes de cortar `release/X.Y.Z`, así `main` solo suma el merge commit de la release. Si GitHub pide actualizar la rama de release, `git diff --stat origin/dev origin/release/X.Y.Z` debe seguir vacío. Si `git log --no-merges --oneline origin/dev..origin/main` lista contenido ausente en `dev`, abrir a mano un PR `fix/sync-main-<sha de 12 caracteres>` hacia `dev` e integrarlo con merge commit.
 
 La versión se publica una sola vez en Google Play. Para reintentar una entrega fallida usá "Re-run failed jobs". La ejecución manual desde `main` publica en `internal` salvo que elijas otro track, y solo crea la release si coincide con el configurado. Antes de cada versión actualizá las notas de `scripts/release/generate-play-release-notes.mjs`.
 
@@ -149,7 +152,7 @@ La versión se publica una sola vez en Google Play. Para reintentar una entrega 
 - correr `npm run test:ci`
 - correr `npm run build`
 - verificar la salida en `www/`
-- mergear la release validada a `main` mediante un PR `release/X.Y.Z`
+- mergear la release validada a `main` mediante un PR `release/X.Y.Z` cortado desde `dev`, que ya contiene la versión y las notas del changelog
 
 ### Release mobile
 

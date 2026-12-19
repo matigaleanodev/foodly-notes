@@ -61,12 +61,16 @@ jobs:
           overwrite: true
           retention-days: 7
 
+  # Único job con id-token: write. Se autentica por Workload Identity Federation con una cuenta de
+  # servicio de solo Firebase Hosting; no hay token ni clave almacenados. Requiere las variables
+  # del repositorio FIREBASE_WIF_PROVIDER y FIREBASE_SERVICE_ACCOUNT (ver DEVELOPMENT).
   web-deploy:
     needs: web-build
     runs-on: ubuntu-24.04
     timeout-minutes: 15
     permissions:
       contents: read
+      id-token: write
     steps:
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
@@ -78,13 +82,22 @@ jobs:
         with:
           name: web-${{ github.sha }}
           path: www
-      - name: Publicar en Firebase Hosting
+      - name: Comprobar la configuración de Firebase Hosting
         env:
-          FIREBASE_TOKEN: ${{ secrets.FIREBASE_TOKEN }}
+          WIF_PROVIDER: ${{ vars.FIREBASE_WIF_PROVIDER }}
+          SERVICE_ACCOUNT: ${{ vars.FIREBASE_SERVICE_ACCOUNT }}
         run: |
           set -euo pipefail
-          [[ -n "$FIREBASE_TOKEN" ]] || { echo 'Falta configurar el secret FIREBASE_TOKEN.'; exit 1; }
-          npx --yes firebase-tools@15.39.0 deploy --only hosting --non-interactive
+          [[ -n "$WIF_PROVIDER" ]] || { echo 'Falta la variable del repositorio FIREBASE_WIF_PROVIDER.'; exit 1; }
+          [[ -n "$SERVICE_ACCOUNT" ]] || { echo 'Falta la variable del repositorio FIREBASE_SERVICE_ACCOUNT.'; exit 1; }
+      # Debe ir después del checkout: escribe el archivo de credenciales en el workspace y exporta
+      # GOOGLE_APPLICATION_CREDENTIALS, que firebase-tools usa como credenciales por defecto.
+      - uses: google-github-actions/auth@7c6bc770dae815cd3e89ee6cdf493a5fab2cc093 # v3.0.0
+        with:
+          workload_identity_provider: ${{ vars.FIREBASE_WIF_PROVIDER }}
+          service_account: ${{ vars.FIREBASE_SERVICE_ACCOUNT }}
+      - name: Publicar en Firebase Hosting
+        run: npx --yes firebase-tools@15.39.0 deploy --only hosting --non-interactive
       # El index.html publicado tiene que ser el del artefacto: referencia los bundles con hash de
       # este build. Firebase invalida su CDN al publicar, pero puede tardar unos segundos.
       - name: Verificar la web publicada

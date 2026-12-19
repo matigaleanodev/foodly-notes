@@ -1,4 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
+    <!-- Tokens MOCA claro (tokens.scss). Sobrescriben los índigo de la librería de Capacitor. -->
     <color name="splash_background">#5E6B4E</color>
+    <color name="colorPrimary">#5E6B4E</color>
+    <color name="colorPrimaryDark">#46523A</color>
+    <color name="colorAccent">#46523A</color>
+    <color name="window_background">#E8DCC8</color>
+    <color name="status_bar">#46523A</color>
+    <color name="navigation_bar">#171A12</color>
 </resources>

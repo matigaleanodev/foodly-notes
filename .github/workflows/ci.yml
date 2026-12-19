@@ -17,7 +17,7 @@ concurrency:
   cancel-in-progress: ${{ github.event_name == 'pull_request' }}
 
 jobs:
-  # Mismo nombre que el check obligatorio anterior, hasta que el ruleset exija solo `verify`.
+  # Solo en PR; `verify` lo agrega, por lo que no hace falta exigirlo por separado.
   branch-policy:
     if: github.event_name == 'pull_request'
     runs-on: ubuntu-24.04
