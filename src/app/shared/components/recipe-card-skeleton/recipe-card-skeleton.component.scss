@@ -4,8 +4,9 @@
   flex-direction: column;
   margin: 8px;
   height: calc(100% - 16px);
-  border-radius: 14px;
+  border-radius: var(--fn-radius-lg);
   overflow: hidden;
+  box-shadow: var(--fn-shadow-card);
 }
 
 .skeleton-image {
@@ -37,5 +38,5 @@
   width: 40%;
   height: 44px;
   margin: 0;
-  border-radius: 8px;
+  border-radius: var(--fn-radius-sm);
 }

@@ -4,7 +4,7 @@
 
 ion-list {
   margin-bottom: 0.85rem;
-  border-radius: 12px;
+  border-radius: var(--fn-radius-md);
   overflow: hidden;
   padding: 0;
 }

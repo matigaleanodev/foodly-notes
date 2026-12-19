@@ -1,6 +1,6 @@
 ion-footer {
   background: var(--ion-background-color);
-  border-top: 1px solid rgba(0, 0, 0, 0.08);
+  border-top: 1px solid var(--fn-border-subtle);
   padding-bottom: env(safe-area-inset-bottom);
 }
 
@@ -8,22 +8,18 @@ ion-footer {
   min-height: 60vh;
   display: grid;
   place-items: center;
-  color: var(--ion-color-primary);
+  color: var(--fn-brand-text);
 }
 
 .recipe-status-banner {
   margin: 1rem 0 0;
   padding: 0.85rem 1rem;
   border: 1px solid color-mix(in srgb, var(--ion-color-warning) 45%, transparent);
-  border-radius: 16px;
+  border-radius: var(--fn-radius-lg);
   background: color-mix(in srgb, var(--ion-color-warning) 14%, var(--ion-background-color));
   color: var(--ion-text-color);
   font-size: 0.95rem;
   line-height: 1.4;
-}
-
-:host-context(.ion-color-dark) ion-footer {
-  border-top: 1px solid rgba(255, 255, 255, 0.08);
 }
 
 ion-footer.is-hidden {
@@ -33,6 +29,6 @@ ion-footer.is-hidden {
 .recipe-quick-info { padding: 0 1.25rem; }
 .recipe-quick-info p { line-height: 1.6; margin: 0 0 .5rem; }
 .recipe-jumps { display: flex; flex-wrap: wrap; gap: .5rem; }
-.recipe-jumps button { padding: .5rem 1rem; min-height: 44px; background: transparent; border: 1px solid var(--ion-color-primary); border-radius: 8px; color: var(--ion-color-primary); cursor: pointer; }
+.recipe-jumps button { padding: .5rem 1rem; min-height: 44px; background: transparent; border: 1px solid var(--fn-border); border-radius: var(--fn-radius-sm); color: var(--fn-brand-text); cursor: pointer; }
 .recipe-about { padding-block: .75rem; }
 summary { min-height: 44px; padding-block: .5rem; font-weight: 700; cursor: pointer; }
