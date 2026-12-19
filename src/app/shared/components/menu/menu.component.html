@@ -4,10 +4,10 @@
       <ion-icon aria-hidden="true" name="foodly-notes" class="menu-logo" />
 
       <div class="menu-header-text">
-        <h1>
+        <p class="menu-title">
           {{ "xFoodlyNotes" | translate }}
-        </h1>
-        <p>
+        </p>
+        <p class="menu-subtitle">
           {{ "xMenuSubtitulo" | translate }}
         </p>
       </div>
@@ -17,7 +17,7 @@
   <ion-content>
     <ion-list>
       <ion-menu-toggle auto-hide="true">
-        <ion-item button detail routerLink="home">
+        <ion-item button detail routerLink="home" routerLinkActive="is-current" ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{ exact: true }">
           <ion-icon aria-hidden="true" name="home-outline" slot="start" />
           <ion-label>
             {{ "xInicio" | translate }}
@@ -26,7 +26,7 @@
       </ion-menu-toggle>
 
       <ion-menu-toggle auto-hide="true">
-        <ion-item button detail routerLink="favorites">
+        <ion-item button detail routerLink="favorites" routerLinkActive="is-current" ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{ exact: true }">
           <ion-icon aria-hidden="true" name="heart-outline" slot="start" />
           <ion-label>
             {{ "xFavoritos" | translate }}
@@ -35,7 +35,7 @@
       </ion-menu-toggle>
 
       <ion-menu-toggle auto-hide="true">
-        <ion-item button detail routerLink="shopping-list">
+        <ion-item button detail routerLink="shopping-list" routerLinkActive="is-current" ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{ exact: true }">
           <ion-icon aria-hidden="true" name="cart-outline" slot="start" />
           <ion-label>
             {{ "xListaCompras" | translate }}
@@ -44,7 +44,7 @@
       </ion-menu-toggle>
 
       <ion-menu-toggle auto-hide="true">
-        <ion-item button detail routerLink="info">
+        <ion-item button detail routerLink="info" routerLinkActive="is-current" ariaCurrentWhenActive="page" [routerLinkActiveOptions]="{ exact: true }">
           <ion-icon aria-hidden="true" name="information-circle-outline" slot="start" />
           <ion-label>
             {{ "xInformacion" | translate }}
@@ -60,7 +60,7 @@
         </ion-label>
       </ion-list-header>
 
-      <ion-item button (click)="openThemeSelector()">
+      <ion-item button detail (click)="openThemeSelector()">
         <ion-icon aria-hidden="true" name="phone-portrait-outline" slot="start" />
         <ion-label>
           {{ "xTema" | translate }}
@@ -70,7 +70,7 @@
         </ion-note>
       </ion-item>
 
-      <ion-item button (click)="openLanguageSelector()">
+      <ion-item button detail (click)="openLanguageSelector()">
         <ion-icon aria-hidden="true" name="language-outline" slot="start" />
         <ion-label>
           {{ "xIdioma" | translate }}

@@ -1,41 +1,71 @@
-:host {
-  display: block;
+.info-groups {
+  display: grid;
+  gap: 1.5rem 2rem;
+  max-inline-size: 66rem;
+  margin-inline: auto;
+  padding: 1.25rem clamp(1rem, 3vw, 2rem) 2rem;
+}
+
+.info-group {
+  min-inline-size: 0;
+}
+
+.info-group h2 {
+  margin: 0 0 .5rem;
+  font: 700 1.875rem/1.1 var(--ion-font-family-secondary);
 }
 
 ion-list {
-  margin-bottom: 0.85rem;
-  border-radius: var(--fn-radius-md);
-  overflow: hidden;
   padding: 0;
-}
-
-ion-list-header {
-  background: rgba(var(--ion-color-primary-rgb), 0.08);
-  min-height: 44px;
-}
-
-ion-list-header ion-label {
-  font-weight: 600;
-  font-size: 0.9rem;
+  background: var(--fn-surface);
+  border: 1px solid var(--fn-border-subtle);
+  border-radius: var(--fn-radius-md);
 }
 
 ion-item {
+  --detail-icon-color: var(--fn-brand-text);
+  --detail-icon-opacity: 1;
   --min-height: 52px;
+  --padding-start: .875rem;
+  --inner-padding-end: .875rem;
+}
+
+ion-item:last-child {
+  --inner-border-width: 0;
+}
+
+ion-item:focus-visible,
+ion-item.ion-focused {
+  outline: 2px solid var(--fn-focus);
+  outline-offset: -3px;
 }
 
 ion-item ion-icon {
-  color: var(--ion-color-primary);
+  color: var(--fn-brand-text);
   font-size: 1.25rem;
+  margin-inline-end: .75rem;
 }
 
-ion-item h2 {
-  margin: 0;
-  font-size: 0.95rem;
-  font-weight: 500;
+ion-label {
+  white-space: normal;
+  overflow-wrap: anywhere;
 }
 
-ion-item p {
-  margin: 0;
-  font-size: 0.75rem;
-  color: var(--ion-color-medium);
+ion-label strong {
+  font-size: 1rem;
+  font-weight: 700;
+}
+
+ion-label p {
+  margin: .125rem 0 0;
+  color: var(--fn-text-muted);
+  font-size: .875rem;
+  line-height: 1.45;
+}
+
+@media (min-width: 48rem) {
+  .info-groups {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    align-items: start;
+  }
 }

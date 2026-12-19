@@ -1,30 +1,25 @@
 .empty-state-container {
-  display: flex;
-  flex-direction: column;
-  align-items: center;
-  justify-content: center;
-  gap: 1.5rem;
-
-  width: 100%;
-  min-height: 100%;
-
-  padding: 2rem;
+  display: grid;
+  justify-items: center;
+  gap: .75rem;
+  margin-inline: auto;
+  padding: clamp(1.25rem, 4vw, 2.5rem) 1rem;
+  max-width: 36rem;
   text-align: center;
 }
-.empty-state-container img {
-  width: 15rem;
-  max-width: 90%;
-  height: auto;
 
-  opacity: 0.95;
+.empty-state-container img {
+  display: block;
+  width: clamp(7rem, 18vw, 10rem);
+  max-width: 100%;
+  height: auto;
 }
 
 .empty-state-text {
-  max-width: 30rem;
-
-  font-size: 1.1rem;
-  font-weight: 500;
+  margin: 0;
+  max-width: 34ch;
+  font-size: 1rem;
   line-height: 1.5;
-
-  color: currentColor;
+  font-weight: 600;
+  color: var(--fn-text);
 }

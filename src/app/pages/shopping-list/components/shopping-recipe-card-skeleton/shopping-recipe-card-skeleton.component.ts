@@ -1,18 +1,9 @@
-import { Component, ChangeDetectionStrategy } from '@angular/core';
-import {
-  IonButton,
-  IonCheckbox,
-  IonItem,
-  IonLabel,
-  IonSkeletonText,
-} from '@ionic/angular';
+import { ChangeDetectionStrategy, Component } from '@angular/core';
 
 @Component({
   selector: 'app-shopping-recipe-card-skeleton',
-  standalone: true,
-  imports: [IonButton, IonCheckbox, IonItem, IonLabel, IonSkeletonText],
   templateUrl: './shopping-recipe-card-skeleton.component.html',
-  changeDetection: ChangeDetectionStrategy.Eager,
   styleUrls: ['./shopping-recipe-card-skeleton.component.scss'],
+  changeDetection: ChangeDetectionStrategy.OnPush,
 })
 export class ShoppingRecipeCardSkeletonComponent {}

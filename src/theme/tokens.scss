@@ -14,17 +14,18 @@
 
   // Barra superior y navegación (30 %)
   --fn-bar-bg: #5e6b4e;
+  --fn-brand-band: linear-gradient(90deg, var(--fn-action), var(--fn-bar-bg));
+  --fn-band-divider: color-mix(in srgb, var(--fn-on-bar) 24%, transparent);
   --fn-on-bar: #fff8e9; // 5,38:1 sobre la barra
   --fn-focus-on-bar: #fff8e9;
   --fn-bar-ring: var(--fn-on-bar); // aro de botones sobre la barra (el botón oliva casi iguala la barra)
-  --fn-bar-art-filter: invert(1); // el SVG negro de la hero pasa a papel sobre la barra
   --fn-tab-indicator: var(--fn-accent); // marca de la tab activa; no depende solo del color
-  --fn-nav-bg: var(--fn-bar-bg);
+  --fn-nav-bg: var(--fn-brand-band);
   --fn-nav-text: var(--fn-on-bar);
   --fn-nav-active: var(--fn-on-bar);
   --fn-nav-border: transparent;
   --fn-nav-focus: var(--fn-on-bar);
-  --fn-menu-head-bg: var(--fn-bar-bg);
+  --fn-menu-head-bg: var(--fn-brand-band);
   --fn-menu-head-text: var(--fn-on-bar);
 
   // Marca y acción
@@ -32,6 +33,7 @@
   --fn-action: #46523a; // botón primario
   --fn-action-hover: #39432f;
   --fn-on-action: #fff8e9;
+  --fn-action-edge: transparent;
   --fn-focus: #46523a;
 
   // Acento (10 %): el relleno rosa no sirve como texto; `accent-text` sí
@@ -49,7 +51,7 @@
   --fn-paper: #f6e6c8;
   --fn-paper-ink: #1f3a5f; // tinta azul; la comparación con oliva está en la documentación
   --fn-paper-line: #b3c4bb;
-  --fn-paper-margin: #d44147;
+  --fn-paper-margin: var(--fn-accent);
   --fn-paper-hole: #938665;
   --fn-paper-border: var(--fn-border-subtle); // anillo de 1 px (box-shadow), sin alterar la maquetación
   --fn-paper-check-bg: #ffffff;
@@ -69,12 +71,15 @@
   --fn-radius-sm: 8px;
   --fn-radius-md: 12px;
   --fn-radius-lg: 16px;
-  --fn-shadow-card: 0 0 0 1px var(--fn-border-subtle), 0 1px 3px rgba(31, 38, 24, 0.14); // borde sutil + sombra moderada
+  --fn-shadow-card: 0 0 0 1px var(--fn-border-subtle);
   --fn-shadow-overlay: 0 4px 12px rgba(31, 38, 24, 0.28);
-  --fn-shadow-bar: 0 2px 6px rgba(31, 38, 24, 0.08);
+  --fn-content-width: 72rem;
+  --fn-page-gutter: clamp(1rem, 3vw, 2rem);
+  --fn-skeleton: color-mix(in srgb, var(--fn-text) 14%, transparent);
+  --fn-paper-skeleton: color-mix(in srgb, var(--fn-paper-ink) 17%, transparent);
 }
 
-// Tema oscuro: conserva los valores previos a MOCA (su evolución es la Sesión 04).
+// Tema oscuro: conserva los valores previos a MOCA (su evolución es la Sesión 05).
 :root.ion-palette-dark {
   --fn-bg: #121212;
   --fn-surface: #1e1e1e;
@@ -86,8 +91,8 @@
   --fn-bar-bg: linear-gradient(90deg, #4caf50, #8bc34a);
   --fn-on-bar: #173419;
   --fn-focus-on-bar: #173419;
-  --fn-bar-ring: transparent;
-  --fn-bar-art-filter: none;
+  --fn-bar-ring: var(--fn-focus-on-bar);
+  --fn-brand-band: var(--fn-bar-bg);
   --fn-tab-indicator: transparent;
   --fn-nav-bg: var(--fn-bg);
   --fn-nav-text: var(--fn-text);
@@ -95,12 +100,13 @@
   --fn-nav-border: var(--fn-border);
   --fn-nav-focus: var(--ion-color-primary);
   --fn-menu-head-bg: linear-gradient(90deg, var(--ion-color-primary), var(--ion-color-secondary));
-  --fn-menu-head-text: #ffffff;
+  --fn-menu-head-text: var(--ion-color-primary-contrast);
 
   --fn-brand-text: #81c784;
   --fn-action: #245e28;
   --fn-action-hover: #173f1a;
   --fn-on-action: #ffffff;
+  --fn-action-edge: var(--fn-border);
   --fn-focus: #81c784;
 
   --fn-accent-text: #ff8fa9;
@@ -110,6 +116,7 @@
   --fn-field-border: #356c32;
   --fn-field-placeholder: #616161;
 
+  --fn-paper-margin: #d44147;
   --fn-paper-border: transparent;
   --fn-paper-check: #2e7d32;
   --fn-paper-check-mark: #ffffff;
@@ -121,5 +128,4 @@
   --fn-scroll-hover: rgba(255, 255, 255, 0.55);
 
   --fn-shadow-card: 0 3px 1px -2px rgba(0, 0, 0, 0.2), 0 2px 2px 0 rgba(0, 0, 0, 0.14), 0 1px 5px 0 rgba(0, 0, 0, 0.12);
-  --fn-shadow-bar: 0 2px 6px rgba(0, 0, 0, 0.08);
 }

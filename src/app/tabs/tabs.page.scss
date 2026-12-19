@@ -1,0 +1,21 @@
+ion-tab-bar { min-height: 56px; }
+
+ion-tab-button {
+  min-width: 0;
+  font-weight: 600;
+}
+
+ion-tab-button.tab-selected {
+  font-weight: 700;
+  box-shadow: inset 0 3px 0 var(--fn-tab-indicator);
+}
+
+@media (max-width: 420px) {
+  ion-tab-button:last-child { flex: 1.42 1 0; }
+  ion-tab-button ion-label {
+    font-size: .75rem;
+    letter-spacing: 0;
+    line-height: 1.25;
+    white-space: normal;
+  }
+}

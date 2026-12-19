@@ -1,6 +1,6 @@
 import { Component, computed, inject, ChangeDetectionStrategy } from '@angular/core';
 import { DOCUMENT } from '@angular/common';
-import { RouterLink } from '@angular/router';
+import { RouterLink, RouterLinkActive } from '@angular/router';
 import {
   IonHeader,
   IonMenuToggle,
@@ -39,6 +39,7 @@ import {
     IonMenuToggle,
     IonRouterLink,
     RouterLink,
+    RouterLinkActive,
     IonNote,
     IonListHeader,
     IonLabel,
@@ -119,13 +120,16 @@ export class MenuComponent {
   async openLanguageSelector() {
     const sheet = await this.actionSheetCtrl.create({
       header: this.translate.translate('xIdioma'),
+      cssClass: 'foodly-settings-sheet',
       buttons: [
         {
           text: 'Español',
+          htmlAttributes: { 'aria-pressed': String(this.translate.currentLang() === Language.ES) },
           handler: () => this.translate.setLanguage(Language.ES),
         },
         {
           text: 'English',
+          htmlAttributes: { 'aria-pressed': String(this.translate.currentLang() === Language.EN) },
           handler: () => this.translate.setLanguage(Language.EN),
         },
         {
@@ -141,19 +145,23 @@ export class MenuComponent {
   async openThemeSelector() {
     const sheet = await this.actionSheetCtrl.create({
       header: this.translate.translate('xTema'),
+      cssClass: 'foodly-settings-sheet',
       buttons: [
         {
           text: this.translate.translate('xClaro'),
+          htmlAttributes: { 'aria-pressed': String(this.theme.currentTheme() === 'light') },
           icon: sunnyOutline,
           handler: () => this.theme.setTheme('light'),
         },
         {
           text: this.translate.translate('xOscuro'),
+          htmlAttributes: { 'aria-pressed': String(this.theme.currentTheme() === 'dark') },
           icon: moonOutline,
           handler: () => this.theme.setTheme('dark'),
         },
         {
           text: this.translate.translate('xSistema'),
+          htmlAttributes: { 'aria-pressed': String(this.theme.currentTheme() === 'system') },
           icon: phonePortraitOutline,
           handler: () => this.theme.setTheme('system'),
         },

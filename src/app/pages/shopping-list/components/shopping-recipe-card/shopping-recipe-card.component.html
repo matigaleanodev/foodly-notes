@@ -7,13 +7,13 @@
       @for (ingredient of ingredients(); track ingredient.id) {
         <li class="paper-line">
           <ion-checkbox [checked]="isIngredientChecked(ingredient.id)" (ionChange)="toggleIngredient($event, ingredient.id)">
-            {{ ingredient.name }} ({{ ingredient.amount }}{{ ingredient.unit ? ' ' + ingredient.unit : '' }})
+            {{ ingredient | ingredientLine: language() : 'shopping' }}
           </ion-checkbox>
         </li>
       }
     </ul>
   </div>
   <div class="paper-footer">
-    <ion-button fill="clear" (click)="goToRecipe()">{{ "xVerReceta" | translate }}<ion-icon aria-hidden="true" slot="end" name="arrow-forward" /></ion-button>
+    <ion-button class="foodly-outline" fill="outline" (click)="goToRecipe()">{{ "xVerReceta" | translate }}<ion-icon aria-hidden="true" slot="end" name="arrow-forward" /></ion-button>
   </div>
 </section>

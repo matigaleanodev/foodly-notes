@@ -4,7 +4,7 @@ import { TranslatePipe } from '@shared/translate/translate-pipe';
 import { DailyRecipe } from '@recipes/models/daily-recipe.model';
 import { FavoritesService } from '@shared/services/favorites/favorites.service';
 import { addIcons } from 'ionicons';
-import { heart, heartOutline, repeat } from 'ionicons/icons';
+import { arrowForward, heart, heartOutline, repeat } from 'ionicons/icons';
 
 @Component({
   selector: 'app-recipe-card',
@@ -42,6 +42,7 @@ export class RecipeCardComponent {
 
   constructor() {
     addIcons({
+      arrowForward,
       heart,
       heartOutline,
       repeat,

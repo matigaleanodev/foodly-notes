@@ -1,20 +1,20 @@
-.masonry {
-  column-count: 2;
-  max-width: 1200px;
-  margin: 0 auto;
-  padding: 1rem;
+.shopping-grid {
+  display: grid;
+  grid-template-columns: minmax(0, 1fr);
+  align-items: start;
+  gap: 1rem;
+  max-width: var(--fn-content-width);
+  margin-inline: auto;
+  padding: 0 var(--fn-page-gutter) 1.5rem;
 }
 
-@media (max-width: 640px) {
-  .masonry {
-    column-count: 1;
-  }
+.shopping-grid > ion-row { grid-column: 1 / -1; }
+
+.status-banner {
+  width: min(calc(100% - 2 * var(--fn-page-gutter)), calc(var(--fn-content-width) - 2 * var(--fn-page-gutter)));
+  margin: 0 auto 1rem;
 }
 
-.masonry > * {
-  break-inside: avoid;
-  margin-bottom: 1rem;
-}
-.masonry > ion-row {
-  column-span: all;
+@media (min-width: 768px) {
+  .shopping-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
 }
