@@ -45,17 +45,21 @@ describe('SystemBarsService (Vitest)', () => {
   });
 
   it.each([
-    ['light', SystemBarsStyle.Light],
-    ['dark', SystemBarsStyle.Dark],
-  ] as const)('configures the Android bars for the %s theme', async (theme, navStyle) => {
+    ['light', 'Android 15', SystemBarsStyle.Light],
+    ['dark', 'Android 15', SystemBarsStyle.Dark],
+    ['light', 'Android 14', SystemBarsStyle.Dark],
+    ['dark', 'Android 14', SystemBarsStyle.Dark],
+  ] as const)('configures the Android bars for the %s theme on %s', async (theme, android, navStyle) => {
     vi.spyOn(Capacitor, 'isNativePlatform').mockReturnValue(true);
     vi.spyOn(Capacitor, 'getPlatform').mockReturnValue('android');
+    vi.spyOn(navigator, 'userAgent', 'get').mockReturnValue(`Mozilla/5.0 (Linux; ${android}; Pixel)`);
 
     await service.apply(theme);
 
     expect(statusSetStyle).toHaveBeenCalledWith({ style: Style.Dark });
     expect(statusSetBackground).toHaveBeenCalledWith({ color: SYSTEM_BAR_COLORS[theme].status });
     expect(barsSetStyle).toHaveBeenCalledWith({ bar: SystemBarType.NavigationBar, style: navStyle });
+    expect(barsSetStyle).toHaveBeenCalledWith({ bar: SystemBarType.StatusBar, style: SystemBarsStyle.Dark });
   });
 
   it('does not reject when a native plugin fails', async () => {
