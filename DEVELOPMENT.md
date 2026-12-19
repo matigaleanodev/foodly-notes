@@ -182,6 +182,7 @@ The project follows a feature-based structure with:
 
 ## 📌 Notes
 
+- Fonts are self-hosted: variable Quicksand (300-700) and Caveat (400-700), latin subset (covers es-AR and en), in `src/assets/fonts/` and declared in `src/theme/fonts.scss`; their SIL OFL 1.1 licenses are `OFL-*.txt` in the same folder. To add a script, add its subset woff2 from `@fontsource-variable/*` and a `@font-face` with `unicode-range`
 - Environment-specific values are defined in `environment*.ts`
 - App version and stage are resolved dynamically depending on platform
 - Capacitor is used only for native-specific features

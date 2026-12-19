@@ -179,6 +179,7 @@ La estructura principal del proyecto se organiza con:
 
 ## 📌 Notas
 
+- Las fuentes están autoalojadas: Quicksand variable (300-700) y Caveat (400-700), subset latin (cubre es-AR y en), en `src/assets/fonts/` y declaradas en `src/theme/fonts.scss`; sus licencias SIL OFL 1.1 son los `OFL-*.txt` de la misma carpeta. Para sumar un alfabeto, agregar su woff2 desde `@fontsource-variable/*` y un `@font-face` con `unicode-range`
 - Los valores por entorno viven en `environment*.ts`
 - `npm run test:ci` es la entrada estable de CI y ejecuta la suite completa de Vitest
 - `npm run test:vitest:ci` sigue disponible como comando explícito de Vitest
