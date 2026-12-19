@@ -54,10 +54,17 @@ describe('ShoppingRecipesService (Vitest)', () => {
   it('sync loads new recipes based on favorites', async () => {
     await service.sync();
 
-    expect(apiServiceMock.getIngredientsForRecipes).toHaveBeenCalledWith([
-      1, 2,
-    ]);
+    // Sin recetas en pantalla la página muestra su estado de error: sin toast.
+    expect(apiServiceMock.getIngredientsForRecipes).toHaveBeenCalledWith([1, 2], { silent: true });
     expect(service.recipes()).toEqual(shoppingRecipesMock);
+  });
+
+  it('keeps the error toast when a sync fails with recipes already on screen', async () => {
+    service.recipes.set([shoppingRecipesMock[0]]);
+
+    await service.sync();
+
+    expect(apiServiceMock.getIngredientsForRecipes).toHaveBeenCalledWith(expect.any(Array), { silent: false });
   });
 
   it('refreshSync(false) skips the API when there are no new recipes', async () => {
@@ -74,9 +81,7 @@ describe('ShoppingRecipesService (Vitest)', () => {
 
     const result = await firstValueFrom(service.refreshSync(true));
 
-    expect(apiServiceMock.getIngredientsForRecipes).toHaveBeenCalledWith([
-      1, 2,
-    ]);
+    expect(apiServiceMock.getIngredientsForRecipes).toHaveBeenCalledWith([1, 2], { silent: false });
     expect(result).toEqual(shoppingRecipesMock);
   });
 

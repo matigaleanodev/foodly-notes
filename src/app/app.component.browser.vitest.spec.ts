@@ -4,7 +4,7 @@ import { Component, ChangeDetectionStrategy } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
 import { RouterLink, RouterLinkActive, provideRouter } from '@angular/router';
 import { IonApp, IonRouterOutlet, IonMenuButton } from '@ionic/angular';
-import { beforeEach, describe, expect, it } from 'vitest';
+import { beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { AppComponent } from './app.component';
 
@@ -52,5 +52,17 @@ describe('AppComponent (Vitest)', () => {
     const menu = fixture.nativeElement.querySelector('app-menu');
 
     expect(menu).not.toBeNull();
+  });
+
+  it('F-07: turns Ionic animations off when reduced motion is preferred', () => {
+    const set = vi.fn();
+    (window as unknown as { Ionic: unknown }).Ionic = { config: { set } };
+    const media = vi.spyOn(window, 'matchMedia').mockReturnValue({ matches: true, addEventListener: vi.fn() } as unknown as MediaQueryList);
+
+    TestBed.createComponent(AppComponent);
+
+    expect(set).toHaveBeenCalledWith('animated', false);
+    media.mockRestore();
+    delete (window as unknown as { Ionic?: unknown }).Ionic;
   });
 });

@@ -15,6 +15,8 @@ import { heart, repeat } from 'ionicons/icons';
 })
 export class RecipeCardComponent {
   readonly recipe = input.required<DailyRecipe>();
+  /** Primera tarjeta visible: es candidata a LCP, se carga sin lazy y con prioridad alta. */
+  readonly priority = input(false);
 
   readonly toggleFavorite = output<DailyRecipe>();
   readonly similarRecipes = output<DailyRecipe>();

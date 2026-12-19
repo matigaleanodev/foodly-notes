@@ -1,8 +1,8 @@
 import { signal } from '@angular/core';
 import { ComponentFixture, TestBed } from '@angular/core/testing';
-import { ActionSheetController } from '@ionic/angular';
+import { ActionSheetController, MenuController } from '@ionic/angular';
 import { provideRouter } from '@angular/router';
-import { beforeEach, describe, expect, it, vi } from 'vitest';
+import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { MenuComponent } from './menu.component';
 import { TranslateService } from '@shared/translate/translate.service';
@@ -114,5 +114,60 @@ describe('MenuComponent (Vitest)', () => {
 
     btn.handler();
     expect(themeMock.setTheme).toHaveBeenCalledWith('light');
+  });
+
+  describe('F-04: modal menu', () => {
+    let outlet: HTMLElement;
+    let nav: HTMLElement;
+    let trigger: HTMLButtonElement;
+
+    beforeEach(() => {
+      outlet = Object.assign(document.createElement('div'), { id: 'main-content' });
+      nav = Object.assign(document.createElement('nav'), { className: 'desktop-nav' });
+      nav.style.display = 'block'; // global.scss lo oculta bajo 1024px
+      trigger = document.createElement('button');
+      trigger.textContent = 'menu';
+      nav.append(trigger);
+      document.body.append(outlet, nav);
+      trigger.focus();
+      expect(document.activeElement).toBe(trigger);
+      trigger.dispatchEvent(new FocusEvent('focusin', { bubbles: true, composed: true })); // lo registra el host del menú
+    });
+
+    afterEach(() => {
+      outlet.remove();
+      nav.remove();
+    });
+
+    it('makes the background inert while open and restores it and the focus on close', () => {
+      component.onWillOpen();
+      expect(outlet.inert).toBe(true);
+      expect(nav.inert).toBe(true);
+
+      component.onDidClose();
+      expect(outlet.inert).toBe(false);
+      expect(nav.inert).toBe(false);
+      expect(document.activeElement).toBe(trigger);
+    });
+
+    it('closes an open menu with Escape wherever the focus is', async () => {
+      const menuCtrl = TestBed.inject(MenuController);
+      vi.spyOn(menuCtrl, 'isOpen').mockResolvedValue(true);
+      const close = vi.spyOn(menuCtrl, 'close').mockResolvedValue(true);
+
+      await component.closeOnEscape();
+
+      expect(close).toHaveBeenCalled();
+    });
+
+    it('does nothing on Escape when the menu is closed', async () => {
+      const menuCtrl = TestBed.inject(MenuController);
+      vi.spyOn(menuCtrl, 'isOpen').mockResolvedValue(false);
+      const close = vi.spyOn(menuCtrl, 'close');
+
+      await component.closeOnEscape();
+
+      expect(close).not.toHaveBeenCalled();
+    });
   });
 });

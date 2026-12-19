@@ -1,4 +1,4 @@
-<ion-menu contentId="main-content" side="end">
+<ion-menu contentId="main-content" side="end" (ionWillOpen)="onWillOpen()" (ionDidClose)="onDidClose()">
   <ion-header class="menu-header">
     <div class="menu-header-inner">
       <ion-icon aria-hidden="true" name="foodly-notes" class="menu-logo" />

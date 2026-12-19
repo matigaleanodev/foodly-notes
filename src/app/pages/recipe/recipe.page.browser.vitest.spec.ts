@@ -96,7 +96,7 @@ describe('RecipePage (Vitest)', () => {
   });
 
   it('loads the recipe detail from the route id on init', () => {
-    expect(recipeServiceMock.loadRecipeDetail).toHaveBeenCalledWith(1);
+    expect(recipeServiceMock.loadRecipeDetail).toHaveBeenCalledWith(1, { silent: true });
     expect(component.recipe()).toEqual(recipeMock);
     expect(component.isInitialLoading()).toBe(false);
   });

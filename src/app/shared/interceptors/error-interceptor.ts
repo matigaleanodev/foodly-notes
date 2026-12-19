@@ -1,12 +1,18 @@
-import { HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
+import { HttpContextToken, HttpErrorResponse, HttpInterceptorFn } from '@angular/common/http';
 import { inject } from '@angular/core';
 import { ToastrService } from '@shared/services/toastr/toastr.service';
 import { TranslateService } from '@shared/translate/translate.service';
 import { catchError, throwError, TimeoutError } from 'rxjs';
 
+/** La página que lo activa muestra su propio estado de error: no se agrega un toast. */
+export const SKIP_ERROR_TOAST = new HttpContextToken<boolean>(() => false);
+
 export const errorInterceptor: HttpInterceptorFn = (req, next) => {
   const _toastr = inject(ToastrService);
   const _translator = inject(TranslateService);
+  const notify = (message: string) => {
+    if (!req.context.get(SKIP_ERROR_TOAST)) _toastr.danger(message);
+  };
 
   return next(req).pipe(
     catchError((error: unknown) => {
@@ -16,7 +22,7 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
           url: req.url,
         });
 
-        _toastr.danger(_translator.translate('xErrorTimeout'));
+        notify(_translator.translate('xErrorTimeout'));
         return throwError(() => error);
       }
 
@@ -29,7 +35,7 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
         });
 
         if (error.error instanceof ProgressEvent) {
-          _toastr.danger(_translator.translate('xErrorConexion'));
+          notify(_translator.translate('xErrorConexion'));
           return throwError(() => error);
         }
 
@@ -38,7 +44,7 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
           : error.status === 503
             ? 'xErrorServiceBusy'
             : 'xErrorDesconocido';
-        _toastr.danger(_translator.translate(key));
+        notify(_translator.translate(key));
         return throwError(() => error);
       }
 
@@ -47,7 +53,7 @@ export const errorInterceptor: HttpInterceptorFn = (req, next) => {
         error,
       });
 
-      _toastr.danger(_translator.translate('xErrorDesconocido'));
+      notify(_translator.translate('xErrorDesconocido'));
       return throwError(() => error);
     }),
   );

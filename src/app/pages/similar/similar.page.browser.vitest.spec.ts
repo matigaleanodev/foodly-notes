@@ -74,7 +74,7 @@ describe('SimilarPage (Vitest)', () => {
   });
 
   it('loads similar recipes from params', () => {
-    expect(recipeServiceMock.refreshSimilarRecipes).toHaveBeenCalledWith(1);
+    expect(recipeServiceMock.refreshSimilarRecipes).toHaveBeenCalledWith(1, { silent: true });
     expect(component.recipes()).toEqual(recipesMock);
     expect(component.isLoading()).toBe(false);
     expect(component.errorStateKey()).toBeNull();

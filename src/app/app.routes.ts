@@ -15,13 +15,6 @@ export const routes: Routes = [
       import('@pages/similar/similar.page').then((m) => m.SimilarPage),
   },
   {
-    path: 'shopping-list',
-    loadComponent: () =>
-      import('./pages/shopping-list/shopping-list.page').then(
-        (m) => m.ShoppingListPage,
-      ),
-  },
-  {
     path: 'info',
     loadComponent: () =>
       import('./pages/info/info.page').then((m) => m.InfoPage),

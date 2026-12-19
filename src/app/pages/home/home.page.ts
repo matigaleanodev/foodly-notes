@@ -86,7 +86,7 @@ export class HomePage {
     try {
       await this._recipes.loadDailyRecipes();
     } catch {
-      if (request === this._request) this.errorStateKey.set('xErrorBusquedaRecetas');
+      if (request === this._request) this.errorStateKey.set('xErrorRecetasDelDia');
     } finally {
       if (request === this._request) this.isLoading.set(false);
     }

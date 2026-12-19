@@ -1,7 +1,7 @@
 <ion-header class="legal-header">
   <ion-toolbar class="foodly-notes-gradient">
     <ion-buttons slot="start">
-      <ion-back-button defaultHref="/info" />
+      <ion-back-button appHistoryBack defaultHref="/info" />
     </ion-buttons>
 
     <ion-title color="light"> {{ 'xPrivacyTitle' | translate }} </ion-title>
@@ -9,7 +9,7 @@
 </ion-header>
 
 <ion-content>
-  <div class="legal-wrapper">
+  <div class="legal-wrapper" role="region" tabindex="0" [attr.aria-label]="'xPrivacyTitle' | translate">
     <section class="legal-section">
       <h2>{{ 'xPrivacyIntroTitle' | translate }}</h2>
       <p>{{ 'xPrivacyIntroDescription' | translate }}</p>

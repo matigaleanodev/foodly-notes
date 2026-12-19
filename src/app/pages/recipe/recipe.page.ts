@@ -43,6 +43,8 @@ import { RecipeSummaryComponent } from './components/recipe-summary/recipe-summa
 import { finalize, Subscription } from 'rxjs';
 import { TranslatePipe } from '@shared/translate/translate-pipe';
 
+import { HistoryBackDirective } from '@shared/directives/history-back.directive';
+
 @Component({
   selector: 'app-recipe',
   templateUrl: './recipe.page.html',
@@ -50,6 +52,7 @@ import { TranslatePipe } from '@shared/translate/translate-pipe';
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
+    HistoryBackDirective,
     IonRefresherContent,
     IonRefresher,
     IonSpinner,
@@ -132,9 +135,11 @@ export class RecipePage {
 
   private loadRecipe(sourceId: number, refresh: boolean, complete?: () => void) {
     this._request?.unsubscribe();
+    // Sin receta en pantalla el error se muestra en la página con reintento; con receta, falla una actualización y se avisa con toast.
+    const options = { silent: !this.recipe() };
     this.isInitialLoading.set(!this.recipe());
     this.errorStateKey.set(null);
-    const request = refresh ? this._recipes.refreshRecipeDetail(sourceId) : this._recipes.loadRecipeDetail(sourceId);
+    const request = refresh ? this._recipes.refreshRecipeDetail(sourceId, options) : this._recipes.loadRecipeDetail(sourceId, options);
     this._request = request.pipe(finalize(() => complete?.())).subscribe({
       next: recipe => {
         this.recipe.set(recipe);

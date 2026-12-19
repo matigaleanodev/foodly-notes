@@ -7,6 +7,7 @@ import {
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { RecipeApiService } from './recipe-api.service';
+import { SKIP_ERROR_TOAST } from '@shared/interceptors/error-interceptor';
 import { TranslateService } from '@shared/translate/translate.service';
 import { Language } from '@shared/translate/language.model';
 import { environment } from '@env/environment';
@@ -277,4 +278,16 @@ describe('RecipeApiService (Vitest)', () => {
     request.flush([]);
   });
 
+
+  it('marks requests as silent only when the caller shows its own error state', async () => {
+    service.getRecipeDetail(5, { silent: true }).subscribe();
+    const silent = await expectAsyncRequest(`${environment.API_URL}/recipes/5?lang=en`);
+    expect(silent.request.context.get(SKIP_ERROR_TOAST)).toBe(true);
+    silent.flush({});
+
+    service.getRecipeDetail(5).subscribe();
+    const loud = await expectAsyncRequest(`${environment.API_URL}/recipes/5?lang=en`);
+    expect(loud.request.context.get(SKIP_ERROR_TOAST)).toBe(false);
+    loud.flush({});
+  });
 });

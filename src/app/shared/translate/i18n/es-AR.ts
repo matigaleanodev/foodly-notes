@@ -5,9 +5,9 @@ export const esAR: Record<string, string> = {
   xReintentar: "Reintentar",
   xExplorarRecetas: "Explorar recetas",
   xEditarBusqueda: "Editar búsqueda",
+  xIrANavegacion: 'Ir a la navegación',
   xNavegacionPrincipal: "Navegación principal",
   xSobreReceta: "Sobre esta receta",
-  xQuitarFavorito: "Quitar de favoritos",
   xGuardar: "Guardar",
   xGuardada: "Guardada",
   xSimilares: "Similares",
@@ -59,6 +59,8 @@ export const esAR: Record<string, string> = {
   xSinResultadosBusqueda: 'No encontramos recetas para esa búsqueda',
   xErrorBusquedaRecetas:
     'No pudimos cargar los resultados de búsqueda. Probá de nuevo en unos minutos.',
+  xErrorRecetasDelDia:
+    'No pudimos cargar las recetas de hoy. Probá de nuevo en unos minutos.',
   xSinRecetasSimilares: 'No encontramos recetas similares para mostrar ahora',
   xErrorRecetasSimilares:
     'No pudimos cargar las recetas similares en este momento.',
@@ -73,8 +75,6 @@ export const esAR: Record<string, string> = {
   xVegetarian: 'Vegetariano',
   xSinGluten: 'Sin gluten',
   xSinLacteos: 'Sin lácteos',
-  xAgregarFavorito: 'Agregar a favoritos',
-  xVerSimilares: 'Ver recetas similares',
   xToggleFavorito: 'Marcar o quitar de favoritos',
   xSinFavoritos: 'No hay favoritos',
   xTooltipTest: 'Tooltip de prueba',
