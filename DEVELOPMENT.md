@@ -134,9 +134,12 @@ cmd /c gradlew.bat assembleDebug
 
 ## ⚙️ GitHub Actions
 
-- `Validate` (`ci.yml`): on PRs to `dev` and `main`, branch policy (`branch-policy`) and lint, translation keys, tests and build (`checks`); `verify` aggregates both results
+- `Validate` (`ci.yml`): on PRs to `dev` and `main`, branch policy (job `branch-policy`) and lint, translation keys, tests and build (`checks`); `verify` aggregates both results and is the required check
 - `build and deploy`: on pushes to `main` validates, deploys the web build to Firebase Hosting, checks that it serves that build and, if the version is not on Google Play yet, the Android bundle; then creates the tag and GitHub Release
-- `Sync main to dev`: opens a `fix/sync-main-<sha>` PR into `dev` with auto-merge
+
+The web deploy authenticates to Google Cloud with Workload Identity Federation (`google-github-actions/auth`, short-lived OIDC credentials; no stored token or key) and `firebase-tools` reads them through `GOOGLE_APPLICATION_CREDENTIALS`. It needs the repository variables `FIREBASE_WIF_PROVIDER` (full provider resource name) and `FIREBASE_SERVICE_ACCOUNT` (email of a service account limited to Firebase Hosting); without them the job fails before deploying. Only that job has `id-token: write`.
+
+Releases have no automatic `main` to `dev` sync: version, lockfiles and changelog notes are merged into `dev` before cutting `release/X.Y.Z`, so `main` only gains the release merge commit. If GitHub asks to update the release branch, `git diff --stat origin/dev origin/release/X.Y.Z` must stay empty. If `git log --no-merges --oneline origin/dev..origin/main` lists content missing from `dev`, open a `fix/sync-main-<12-char-sha>` PR into `dev` by hand and merge it with a merge commit.
 
 Each version is published to Google Play only once. To retry a failed delivery use "Re-run failed jobs". A manual run from `main` publishes to `internal` unless another track is chosen, and only creates the release if it matches the configured one. Update the notes in `scripts/release/generate-play-release-notes.mjs` before each version.
 
@@ -152,7 +155,7 @@ Each version is published to Google Play only once. To retry a failed delivery u
 - run `npm run test:ci`
 - run `npm run build`
 - verify the output in `www/`
-- merge the validated release branch into `main` through a `release/X.Y.Z` PR
+- merge the validated release branch into `main` through a `release/X.Y.Z` PR cut from `dev`, which already contains the version and changelog notes
 
 ### Mobile release
 

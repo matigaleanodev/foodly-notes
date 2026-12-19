@@ -24,7 +24,7 @@ Si existe un workspace con AGENTS.md en los directorios padre, leerlo explícita
 ## Ramas y checks
 
 - `dev` es la rama de trabajo: `feat/*` y `fix/*` salen de `dev`; `release/X.Y.Z` va a `main`.
-- `dev` y `main` se actualizan por PR con merge commit y los checks `verify` y `branch-policy`. Sin push directo, force-push ni borrado.
+- `dev` y `main` se actualizan por PR con merge commit y el check `verify`, que agrega la política de ramas (job `branch-policy`). Sin push directo, force-push ni borrado.
 - Los PR no despliegan ni publican.
 
 ## Restricciones
@@ -37,6 +37,6 @@ Si existe un workspace con AGENTS.md en los directorios padre, leerlo explícita
 
 ## Releases
 
-- En `release/X.Y.Z`: `npm version X.Y.Z --no-git-tag-version --allow-same-version`, notas en la sección `## X.Y.Z` de `CHANGELOG.md` y `node scripts/release.mjs check release/X.Y.Z`.
+- Antes de cortar `release/X.Y.Z` desde `dev`, integrar en `dev` (PR `feat/*` o `fix/*`): `npm version X.Y.Z --no-git-tag-version --allow-same-version` y las notas en la sección `## X.Y.Z` de `CHANGELOG.md`; luego `node scripts/release.mjs check release/X.Y.Z` en la rama de release.
 - `build-and-deploy.yml` publica el tag y la GitHub Release mediante `release.yml`, solo después de publicar en Firebase Hosting y Google Play; para reintentar usar "Re-run failed jobs". Antes de cada versión actualizar las notas de `scripts/release/generate-play-release-notes.mjs`. No mueve tags ni duplica; `0.0.0` no se publica.
-- `sync-dev.yml` abre `fix/sync-main-<sha>` hacia `dev` con auto-merge. Requiere el secret `DEV_SYNC_PAT`; sin él falla e indica cómo abrir el PR a mano.
+- No hay sincronización automática de `main` a `dev`: versión, lockfiles y notas se integran en `dev` antes de cortar `release/X.Y.Z`, así `main` solo suma el merge commit de la release. Si GitHub pide actualizar la rama de release, comprobar que `git diff --stat origin/dev origin/release/X.Y.Z` queda vacío. Si `git log --no-merges --oneline origin/dev..origin/main` muestra contenido ausente en `dev`, abrir a mano `fix/sync-main-<sha12>` (12 primeros caracteres del commit de `main`) hacia `dev` e integrarlo con merge commit.
