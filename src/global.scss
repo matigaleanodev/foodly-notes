@@ -236,6 +236,9 @@ button, a, ion-button { touch-action: manipulation; }
 .status-banner { padding: 1rem; }
 .page-header { padding-left: 1.25rem; }
 .desktop-nav { display: none; }
+.skip-link { display: none; position: absolute; z-index: 10000; top: .5rem; left: .5rem; padding: .75rem 1rem; border-radius: 8px; background: var(--ion-background-color, #fff); color: var(--ion-text-color); border: 2px solid var(--ion-color-primary); font-weight: 700; transform: translateY(-200%); }
+.skip-link:focus { transform: none; }
+@media (max-width: 1023.98px) { ion-app:has(app-tabs:not(.ion-page-hidden)) .skip-link { display: block; } }
 ion-app { display: flex; flex-direction: column; }
 ion-router-outlet.app-outlet { position: relative; flex: 1; min-height: 0; }
 @media (min-width: 1024px) {

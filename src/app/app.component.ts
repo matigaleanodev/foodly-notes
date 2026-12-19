@@ -23,4 +23,12 @@ export class AppComponent {
     sync();
     reduce.addEventListener('change', sync);
   }
+
+  /** En mobile la barra de tabs es la última parada: el enlace de salto lleva el foco hasta ella. */
+  skipToTabs(event: Event) {
+    event.preventDefault();
+    const tab = document.querySelector<HTMLElement>('ion-tab-button.tab-selected') ?? document.querySelector<HTMLElement>('ion-tab-button');
+    // El host de ion-tab-button no es enfocable: el foco va al enlace de su shadow DOM.
+    (tab?.shadowRoot?.querySelector<HTMLElement>('a, button') ?? tab)?.focus();
+  }
 }

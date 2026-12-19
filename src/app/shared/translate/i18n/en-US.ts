@@ -5,6 +5,7 @@ export const enUS: Record<string, string> = {
   xReintentar: "Try again",
   xExplorarRecetas: "Explore recipes",
   xEditarBusqueda: "Edit search",
+  xIrANavegacion: 'Skip to navigation',
   xNavegacionPrincipal: "Main navigation",
   xSobreReceta: "About this recipe",
   xGuardar: "Save",

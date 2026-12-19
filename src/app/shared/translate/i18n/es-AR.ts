@@ -5,6 +5,7 @@ export const esAR: Record<string, string> = {
   xReintentar: "Reintentar",
   xExplorarRecetas: "Explorar recetas",
   xEditarBusqueda: "Editar búsqueda",
+  xIrANavegacion: 'Ir a la navegación',
   xNavegacionPrincipal: "Navegación principal",
   xSobreReceta: "Sobre esta receta",
   xGuardar: "Guardar",

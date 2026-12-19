@@ -1,4 +1,5 @@
 <ion-app>
+  <a class="skip-link" href="#tabs-nav" (click)="skipToTabs($event)">{{ 'xIrANavegacion' | translate }}</a>
   <nav class="desktop-nav" [attr.aria-label]="'xNavegacionPrincipal' | translate">
     <a class="brand-link" routerLink="/home">Foodly Notes</a>
     <div class="desktop-nav-links">
