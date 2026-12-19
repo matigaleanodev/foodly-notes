@@ -57,12 +57,15 @@ export class RecipeApiService {
 
   getRecipeDetail(sourceId: number, options?: RequestOptions): Observable<RecipeDetail> {
     return this.withReadyLanguage((lang) =>
-      this.http.get<RecipeDetail>(`${this.baseUrl}/recipes/${sourceId}`, {
-        params: {
-          lang,
-        },
-        context: this.context(options),
-      }),
+      this.http
+        .get<RecipeDetail>(`${this.baseUrl}/recipes/${sourceId}`, {
+          params: {
+            lang,
+          },
+          context: this.context(options),
+        })
+        // La API omite `image` cuando no hay una URL válida; el cliente exige string.
+        .pipe(map((recipe) => ({ ...recipe, image: recipe.image ?? '' }))),
     );
   }
 
