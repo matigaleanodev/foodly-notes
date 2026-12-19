@@ -134,9 +134,8 @@ cmd /c gradlew.bat assembleDebug
 
 ## ⚙️ GitHub Actions
 
-- `Validate` (`ci.yml`): lint, translation keys, tests and build on PRs to `dev` and `main` and on pushes to `dev`
-- `Branch policy`: checks the branch name and target of every PR
-- `build and deploy`: on pushes to `main` validates, deploys the web build to Firebase Hosting and, if the version is not on Google Play yet, the Android bundle; then creates the tag and GitHub Release
+- `Validate` (`ci.yml`): on PRs to `dev` and `main`, branch policy (`branch-policy`) and lint, translation keys, tests and build (`checks`); `verify` aggregates both results
+- `build and deploy`: on pushes to `main` validates, deploys the web build to Firebase Hosting, checks that it serves that build and, if the version is not on Google Play yet, the Android bundle; then creates the tag and GitHub Release
 - `Sync main to dev`: opens a `fix/sync-main-<sha>` PR into `dev` with auto-merge
 
 Each version is published to Google Play only once. To retry a failed delivery use "Re-run failed jobs". A manual run from `main` publishes to `internal` unless another track is chosen, and only creates the release if it matches the configured one. Update the notes in `scripts/release/generate-play-release-notes.mjs` before each version.
