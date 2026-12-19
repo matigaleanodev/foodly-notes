@@ -1,11 +1,13 @@
 import { inject, Injectable, signal } from '@angular/core';
 import { StorageService } from '../storage/storage.service';
+import { SystemBarsService } from '../system-bars/system-bars.service';
 
 export type ThemeMode = 'system' | 'light' | 'dark';
 
 @Injectable({ providedIn: 'root' })
 export class ThemeService {
   private readonly storage = inject(StorageService);
+  private readonly systemBars = inject(SystemBarsService);
 
   private readonly colorScheme = window.matchMedia(
     '(prefers-color-scheme: dark)',
@@ -51,5 +53,6 @@ export class ThemeService {
       'ion-palette-dark',
       resolvedTheme === 'dark',
     );
+    void this.systemBars.apply(resolvedTheme);
   }
 }
