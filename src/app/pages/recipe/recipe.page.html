@@ -13,26 +13,32 @@
     <ion-refresher-content />
   </ion-refresher>
   @if (isInitialLoading()) {
-  <div class="recipe-loading-state" role="status" aria-live="polite">
-    <ion-spinner name="crescent" />
+  <div class="recipe-loading-state" role="status">
+    <span class="sr-only">{{ 'xCargando' | translate }}</span>
+    <div class="loading-copy" aria-hidden="true">
+      <span class="loading-title"></span>
+      <span class="loading-title"></span>
+      <span class="loading-meta"></span>
+      <div class="loading-actions"><span></span><span></span></div>
+    </div>
+    <div class="loading-image" aria-hidden="true"></div>
   </div>
   } @else {
     @if (recipe(); as currentRecipe) {
-    <div>
-      <app-recipe-hero [title]="currentRecipe.title" [imageUrl]="imageUrl()" />
-    </div>
-    <div class="recipe-quick-info page-grid">
-      <p>{{ 'xListoEn' | translate }}: {{ currentRecipe.readyInMinutes }} min · {{ 'xPorciones' | translate }}: {{ currentRecipe.servings }}</p>
-      <div class="recipe-jumps">
-        <button type="button" (click)="jumpTo('ingredients-section')">{{ 'xIngredientes' | translate }}</button>
-        <button type="button" (click)="jumpTo('instructions-section')">{{ 'xPreparacion' | translate }}</button>
+    <app-recipe-hero [title]="currentRecipe.title" [imageUrl]="imageUrl()">
+      <div class="recipe-quick-info">
+        <p>{{ 'xListoEn' | translate }}: {{ currentRecipe.readyInMinutes }} min · {{ 'xPorciones' | translate }}: {{ currentRecipe.servings }}</p>
+        <div class="recipe-jumps">
+          <button type="button" (click)="jumpTo('ingredients-section')">{{ 'xIngredientes' | translate }}</button>
+          <button type="button" (click)="jumpTo('instructions-section')">{{ 'xPreparacion' | translate }}</button>
+        </div>
       </div>
-    </div>
-    <ion-grid class="page-grid">
+    </app-recipe-hero>
+    <ion-grid class="page-grid recipe-body">
       @if (errorStateKey()) {
       <ion-row>
         <ion-col size="12">
-          <div class="recipe-status-banner" role="status">
+          <div class="status-banner recipe-status-banner" role="status">
             {{ errorStateKey()! | translate }}
             <button type="button" class="foodly-button" (click)="retry()">{{ 'xReintentar' | translate }}</button>
           </div>
@@ -75,7 +81,7 @@
     <ion-grid class="page-grid">
       <ion-row>
         <ion-col size="12">
-          <div class="recipe-status-banner" role="status">
+          <div class="status-banner recipe-status-banner" role="status">
             {{ (errorStateKey() ?? 'xErrorActualizacionReceta') | translate }}
             <button type="button" class="foodly-button" (click)="retry()">{{ 'xReintentar' | translate }}</button>
           </div>
@@ -87,13 +93,7 @@
 </ion-content>
 <ion-footer fixed slot="bottom" [class.is-hidden]="!recipe() || isInitialLoading()">
   <app-recipe-meta
-    [readyInMinutes]="recipe()?.readyInMinutes ?? 0"
-    [servings]="recipe()?.servings ?? 0"
     [isFavorite]="isFavorite()"
-    [vegetarian]="recipe()?.vegetarian ?? false"
-    [vegan]="recipe()?.vegan ?? false"
-    [glutenFree]="recipe()?.glutenFree ?? false"
-    [dairyFree]="recipe()?.dairyFree ?? false"
     (toggleFavorite)="toggleFavorite()"
     (viewSimilar)="toSimilaRecipes()"
   />

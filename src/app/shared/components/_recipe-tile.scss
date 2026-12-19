@@ -1,0 +1,35 @@
+@mixin frame {
+  display: flex;
+  flex-direction: column;
+  min-width: 0;
+  height: 100%;
+  margin: 0;
+  border-radius: var(--fn-radius-md);
+  overflow: hidden;
+  background: var(--fn-surface);
+  box-shadow: var(--fn-shadow-card);
+}
+
+@mixin photo {
+  display: block;
+  width: 100%;
+  aspect-ratio: 3 / 2;
+  margin: 0;
+}
+
+@mixin title {
+  font: 700 1.125rem/1.35 var(--ion-font-family);
+  min-height: calc(2lh + 20px);
+  padding: 12px 12px 8px;
+  margin: 0;
+}
+
+@mixin actions {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 8px;
+  min-height: 55px;
+  margin-top: auto;
+  padding: 4px 6px 6px;
+  border-top: 1px solid var(--fn-border-subtle);
+}

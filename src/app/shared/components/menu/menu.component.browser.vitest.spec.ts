@@ -89,10 +89,17 @@ describe('MenuComponent (Vitest)', () => {
     expect(component.currentTheme()).toBe('xOscuro');
   });
 
-  it('opens the language selector', async () => {
+  it('opens the language selector with the current language announced', async () => {
+    translateMock.currentLang.set(Language.EN);
     await component.openLanguageSelector();
 
-    expect(actionSheetCtrlMock.create).toHaveBeenCalled();
+    expect(actionSheetCtrlMock.create).toHaveBeenLastCalledWith(expect.objectContaining({
+      cssClass: 'foodly-settings-sheet',
+      buttons: expect.arrayContaining([
+        expect.objectContaining({ text: 'Español', htmlAttributes: { 'aria-pressed': 'false' } }),
+        expect.objectContaining({ text: 'English', htmlAttributes: { 'aria-pressed': 'true' } }),
+      ]),
+    }));
     expect(sheetMock.present).toHaveBeenCalled();
   });
 
@@ -106,10 +113,15 @@ describe('MenuComponent (Vitest)', () => {
     expect(translateMock.setLanguage).toHaveBeenCalledWith(Language.ES);
   });
 
-  it('calls setTheme when choosing Claro', async () => {
+  it('announces the current theme and still calls setTheme when choosing Claro', async () => {
+    themeMock.currentTheme.set('dark');
     await component.openThemeSelector();
 
     const config = actionSheetCtrlMock.create.mock.calls.at(-1)?.[0];
+    const active = config.buttons.filter((b: { htmlAttributes?: Record<string, string> }) =>
+      b.htmlAttributes?.['aria-pressed'] === 'true',
+    );
+    expect(active.map((b: { text: string }) => b.text)).toEqual(['xOscuro']);
     const btn = config.buttons.find((b: { text: string }) => b.text === 'xClaro');
 
     btn.handler();

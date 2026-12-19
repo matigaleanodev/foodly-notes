@@ -2,7 +2,7 @@ import { Component, computed, inject, resource, ChangeDetectionStrategy } from '
 import { RouterLink } from '@angular/router';
 import {
   IonContent,
-  IonListHeader,
+
   IonLabel,
   IonList,
   IonIcon,
@@ -46,7 +46,6 @@ import { HistoryBackDirective } from '@shared/directives/history-back.directive'
     IonIcon,
     IonList,
     IonLabel,
-    IonListHeader,
     IonContent,
     TranslatePipe,
     RouterLink,

@@ -1,40 +1,18 @@
-@use '../shopping-recipe-card/shopping-recipe-card.component.scss' as *;
+@use '../shopping-paper';
 
-.skeleton-paper {
-  pointer-events: none;
+:host { display: block; }
+
+.skeleton-paper span {
+  display: block;
+  background: var(--fn-paper-skeleton);
+  border-radius: var(--fn-radius-sm);
 }
 
-.icon-skeleton {
-  width: 28px;
-  height: 28px;
-  border-radius: 999px;
-  margin: 0 0.5rem 0 0;
-}
-
-.title-skeleton {
-  width: 70%;
-  height: 20px;
-  margin: 0;
-}
-
-.subtitle-skeleton {
-  width: 55%;
-  height: 14px;
-  margin: 0.5rem 0 0;
-}
-
-.line-skeleton {
-  width: 92%;
-  height: 14px;
-  margin: 0;
-}
-
-.button-skeleton {
-  width: 90px;
-  height: 16px;
-  margin: 0;
-}
-
-ion-checkbox[disabled] {
-  opacity: 0.7;
-}
+.paper-title, .paper-subtitle { display: grid; align-items: center; min-height: 1lh; }
+.paper-title span { width: 67%; height: .65em; }
+.paper-subtitle span { width: 54%; height: .75em; }
+.paper-line { display: flex; align-items: center; justify-content: space-between; gap: .75rem; }
+.check-placeholder { width: 24px; height: 24px; flex: none; }
+.ingredient-placeholder { width: 62%; height: 1rem; }
+.paper-line:nth-child(even) .ingredient-placeholder { width: 49%; }
+.footer-placeholder { width: 7rem; height: 1rem; margin-inline-end: .5rem; }

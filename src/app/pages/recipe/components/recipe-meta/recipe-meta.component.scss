@@ -1,5 +1,24 @@
-.recipe-meta { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: .25rem 1rem; padding: .5rem max(.75rem, env(safe-area-inset-right)) .5rem max(.75rem, env(safe-area-inset-left)); max-width: 1200px; margin: auto; }
-.meta-info, .meta-actions { display: flex; flex-wrap: wrap; align-items: center; gap: .25rem .75rem; }
-.meta-info { font-size: .9rem; line-height: 1.5; }
-.meta-actions ion-button { min-height: 44px; margin: 0; text-transform: none; --padding-start: .5rem; --padding-end: .5rem; }
-@media (max-width: 480px) { .meta-actions { width: 100%; justify-content: space-between; } }
+.recipe-meta {
+  max-width: var(--fn-content-width);
+  margin-inline: auto;
+  padding: .25rem max(var(--fn-page-gutter), env(safe-area-inset-right)) .25rem max(var(--fn-page-gutter), env(safe-area-inset-left));
+}
+
+.meta-actions {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: .25rem;
+}
+
+ion-button {
+  min-height: 44px;
+  margin: 0;
+  font-weight: 700;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+@media (min-width: 768px) {
+  .meta-actions { justify-content: flex-end; gap: 1rem; }
+}

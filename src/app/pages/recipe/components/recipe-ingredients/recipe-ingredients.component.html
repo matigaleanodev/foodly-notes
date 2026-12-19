@@ -4,7 +4,7 @@
     <h2 class="paper-title" id="ingredients-heading">{{ "xIngredientes" | translate }}</h2>
     <ul>
       @for (ingredient of ingredients(); track $index) {
-        <li class="paper-line">{{ ingredient.original }}</li>
+        <li class="paper-line">{{ ingredient | ingredientLine: language() : 'detail' }}</li>
       }
     </ul>
   </div>

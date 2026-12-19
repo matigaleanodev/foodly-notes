@@ -8,99 +8,90 @@
     </ion-buttons>
   </ion-toolbar>
 </ion-header>
-<ion-content [fullscreen]="true">
+<ion-content>
   <div class="page-header gradient-header">
     <div class="page-header-inner">
-      <h1>{{'xFoodlyNotes' | translate}}</h1>
-      <p class="page-header-subtitle">
-        {{ 'xVersion' |translate }} {{ appVersion.value() }} · {{ appStage() |
-        translate }}
-      </p>
+      <h1>{{ 'xSobreLaApp' | translate }}</h1>
     </div>
   </div>
 
-  <div class="page-content">
-    <ion-list inset>
-      <ion-list-header>
-        <ion-label> {{'xInformacion' | translate}} </ion-label>
-      </ion-list-header>
+  <div class="info-groups">
+    <section class="info-group" aria-labelledby="info-resources">
+      <h2 id="info-resources">{{ 'xInformacion' | translate }}</h2>
+      <ion-list>
+        <ion-item button detail routerLink="/terms">
+          <ion-icon aria-hidden="true" name="document-text-outline" slot="start"></ion-icon>
+          <ion-label> {{ 'xTerminosCondiciones' | translate }} </ion-label>
+        </ion-item>
 
-      <ion-item button detail routerLink="/terms">
-        <ion-icon aria-hidden="true" name="document-text-outline" slot="start"></ion-icon>
-        <ion-label> {{'xTerminosCondiciones' | translate}} </ion-label>
-      </ion-item>
+        <ion-item button detail routerLink="/privacy">
+          <ion-icon aria-hidden="true" name="shield-checkmark-outline" slot="start"></ion-icon>
+          <ion-label> {{ 'xPoliticaPrivacidad' | translate }} </ion-label>
+        </ion-item>
 
-      <ion-item button detail routerLink="/privacy">
-        <ion-icon aria-hidden="true" name="shield-checkmark-outline" slot="start"></ion-icon>
-        <ion-label> {{'xPoliticaPrivacidad' | translate}} </ion-label>
-      </ion-item>
+        <ion-item button detail [href]="helpUrl" target="_blank" rel="noopener noreferrer">
+          <ion-icon aria-hidden="true" name="help-circle-outline" slot="start"></ion-icon>
+          <ion-label> {{ 'xAyuda' | translate }} </ion-label>
+        </ion-item>
+      </ion-list>
+    </section>
 
-      <ion-item button detail [href]="helpUrl" target="_blank" rel="noopener noreferrer">
-        <ion-icon aria-hidden="true" name="help-circle-outline" slot="start"></ion-icon>
-        <ion-label> {{'xAyuda' | translate}} </ion-label>
-      </ion-item>
-    </ion-list>
+    <section class="info-group" aria-labelledby="info-attribution">
+      <h2 id="info-attribution">{{ 'xAtribuciones' | translate }}</h2>
+      <ion-list>
+        <ion-item
+          button
+          detail
+          lines="none"
+          [href]="spoonacularUrl"
+          target="_blank"
+          rel="noopener noreferrer"
+        >
+          <ion-icon aria-hidden="true" name="nutrition-outline" slot="start"></ion-icon>
+          <ion-label>
+            <strong>Spoonacular API</strong>
+            <p>{{ 'xAtribucionSpoonacular' | translate }}</p>
+          </ion-label>
+        </ion-item>
+      </ion-list>
+    </section>
 
-    <ion-list inset>
-      <ion-list-header>
-        <ion-label> {{'xAtribuciones' | translate}} </ion-label>
-      </ion-list-header>
+    <section class="info-group" aria-labelledby="info-contact">
+      <h2 id="info-contact">{{ 'xContacto' | translate }}</h2>
+      <ion-list>
+        <ion-item button detail [href]="'mailto:' + contactEmail">
+          <ion-icon aria-hidden="true" name="mail-outline" slot="start"></ion-icon>
+          <ion-label>
+            <strong>{{ contactEmail }}</strong>
+          </ion-label>
+        </ion-item>
 
-      <ion-item
-        button
-        detail
-        lines="none"
-        [href]="spoonacularUrl"
-        target="_blank"
-        rel="noopener noreferrer"
-      >
-        <ion-icon aria-hidden="true" name="nutrition-outline" slot="start"></ion-icon>
-        <ion-label>
-          <h2>Spoonacular API</h2>
-          <p>{{'xAtribucionSpoonacular' | translate}}</p>
-        </ion-label>
-      </ion-item>
-    </ion-list>
+        <ion-item button detail [href]="githubUrl" target="_blank" rel="noopener noreferrer">
+          <ion-icon aria-hidden="true" name="logo-github" slot="start"></ion-icon>
+          <ion-label>GitHub</ion-label>
+        </ion-item>
+      </ion-list>
+    </section>
 
-    <ion-list inset>
-      <ion-list-header>
-        <ion-label> {{ 'xContacto' | translate }} </ion-label>
-      </ion-list-header>
+    <section class="info-group" aria-labelledby="info-app">
+      <h2 id="info-app">{{ 'xAplicacion' | translate }}</h2>
+      <ion-list>
+        <ion-item>
+          <ion-icon aria-hidden="true" name="information-circle-outline" slot="start"></ion-icon>
+          <ion-label>
+            <p>{{ 'xVersion' | translate }}</p>
+            <strong>{{ appVersion.value() }}</strong>
+          </ion-label>
+        </ion-item>
 
-      <ion-item button detail [href]="'mailto:' + contactEmail">
-        <ion-icon aria-hidden="true" name="mail-outline" slot="start"></ion-icon>
-        <ion-label>
-          <p>Email</p>
-          <h2>{{contactEmail}}</h2>
-        </ion-label>
-      </ion-item>
-
-      <ion-item button detail [href]="githubUrl" target="_blank" rel="noopener noreferrer">
-        <ion-icon aria-hidden="true" name="logo-github" slot="start"></ion-icon>
-        <ion-label>GitHub</ion-label>
-      </ion-item>
-    </ion-list>
-
-    <ion-list inset>
-      <ion-list-header>
-        <ion-label> {{'xAplicacion' | translate}} </ion-label>
-      </ion-list-header>
-
-      <ion-item>
-        <ion-icon aria-hidden="true" name="information-circle-outline" slot="start"></ion-icon>
-        <ion-label>
-          <p>{{'xVersion' | translate}}</p>
-          <h2>{{ appVersion.value() }}</h2>
-        </ion-label>
-      </ion-item>
-
-      <ion-item>
-        <ion-icon aria-hidden="true" name="construct-outline" slot="start"></ion-icon>
-        <ion-label>
-          <p>{{'xEntorno' | translate}}</p>
-          <h2>{{appStage() | translate}}</h2>
-        </ion-label>
-      </ion-item>
-    </ion-list>
+        <ion-item>
+          <ion-icon aria-hidden="true" name="construct-outline" slot="start"></ion-icon>
+          <ion-label>
+            <p>{{ 'xEntorno' | translate }}</p>
+            <strong>{{ appStage() | translate }}</strong>
+          </ion-label>
+        </ion-item>
+      </ion-list>
+    </section>
   </div>
 </ion-content>

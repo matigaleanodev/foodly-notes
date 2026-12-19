@@ -1,16 +1,17 @@
-<div class="hero-content">
+<div class="hero-content" [class.hero-results]="results()">
   <div class="hero-inner">
     <div class="hero-text">
-      <h1>{{ "xFoodlyNotes" | translate }}</h1>
-      <p>{{ "xHomeHeroSubtitulo" | translate }}</p>
-      <form role="search" [attr.aria-label]="'xBuscarRecetas' | translate" (submit)="$event.preventDefault(); onEnter()">
-        <label>
-          <span class="sr-only">{{ 'xBuscarRecetas' | translate }}</span>
-          <input type="search" maxlength="200" required pattern=".*\S.*" [attr.title]="'xBuscaTuProximaReceta' | translate" [value]="query()" [placeholder]="'xBuscarRecetas' | translate" enterkeyhint="search" (input)="handleInput($event)" />
-        </label>
-        <button class="foodly-button" type="submit">{{ 'xBuscar' | translate }}</button>
-      </form>
+      <h1>{{ (results() ? "xBuscarRecetas" : "xRecetasDelDiaTitulo") | translate }}</h1>
+      @if (!results()) {
+        <p>{{ "xHomeHeroSubtitulo" | translate }}</p>
+      }
     </div>
-    <img class="hero-illustration" src="assets/icons/foodly_notes_icon.svg" alt="" aria-hidden="true" />
+    <form role="search" [attr.aria-label]="'xBuscarRecetas' | translate" (submit)="$event.preventDefault(); onEnter()">
+      <label>
+        <span class="sr-only">{{ 'xBuscarRecetas' | translate }}</span>
+        <input type="search" maxlength="200" required pattern=".*\S.*" [attr.title]="'xBuscaTuProximaReceta' | translate" [value]="query()" [placeholder]="'xBuscarRecetas' | translate" enterkeyhint="search" (input)="handleInput($event)" />
+      </label>
+      <button class="foodly-button" type="submit">{{ 'xBuscar' | translate }}</button>
+    </form>
   </div>
 </div>

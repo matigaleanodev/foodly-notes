@@ -12,17 +12,17 @@
       <p class="page-header-subtitle">{{'xFavoritosSubitulo' | translate }}</p>
     </div>
   </div>
-  <ion-grid class="page-grid">
+  <ion-grid class="page-grid recipe-list">
     <ion-row>
       @if (isLoading()) {
       @for (_item of skeletonCards; track $index) {
-      <ion-col size="12" sizeSm="6" sizeMd="4" sizeLg="3">
+      <ion-col size="12" sizeSm="6" sizeMd="6" sizeLg="4" sizeXl="3">
         <app-recipe-card-skeleton />
       </ion-col>
       }
       } @else {
       @for (recipe of favorites(); track $index) {
-      <ion-col size="12" sizeSm="6" sizeMd="4" sizeLg="3">
+      <ion-col size="12" sizeSm="6" sizeMd="6" sizeLg="4" sizeXl="3">
         <app-recipe-card
           [recipe]="recipe"
           [priority]="$first"

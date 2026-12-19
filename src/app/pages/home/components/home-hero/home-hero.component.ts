@@ -11,6 +11,7 @@ import { TranslatePipe } from '@shared/translate/translate-pipe';
 export class HomeHeroComponent {
   readonly searchSubmit = output<string>();
 
+  readonly results = input(false);
   readonly initialQuery = input('');
   readonly query = linkedSignal(() => this.initialQuery());
 

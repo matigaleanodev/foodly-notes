@@ -12,6 +12,7 @@ import {
   RefresherCustomEvent,
   IonHeader,
   IonToolbar,
+  IonTitle,
   IonButtons,
   IonMenuButton,
 } from '@ionic/angular';
@@ -26,13 +27,13 @@ import { RecipeCardSkeletonComponent } from '@shared/components/recipe-card-skel
 @Component({
   selector: 'app-home',
   templateUrl: './home.page.html',
-  styleUrls: ['./home.page.scss'],
   standalone: true,
   changeDetection: ChangeDetectionStrategy.Eager,
   imports: [
     IonMenuButton,
     IonButtons,
     IonToolbar,
+    IonTitle,
     IonHeader,
     IonRefresherContent,
     IonRefresher,
