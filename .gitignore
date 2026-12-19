@@ -90,3 +90,10 @@ roadmap.md
 
 # Instrucciones técnicas públicas de Codex
 !/AGENTS.md
+
+# Material de firma y credenciales locales
+*.keystore
+*.jks
+google-services.json
+.env
+.env.*

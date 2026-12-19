@@ -99,6 +99,16 @@ describe('RecipeApiService (Vitest)', () => {
     req.flush({});
   });
 
+  it('completes a missing image in the recipe detail', async () => {
+    let image: string | undefined = 'sin respuesta';
+    service.getRecipeDetail(11).subscribe((recipe) => (image = recipe.image));
+
+    const req = await expectAsyncRequest(`${environment.API_URL}/recipes/11?lang=en`);
+    req.flush({ sourceId: 11, title: 'Sin imagen' });
+
+    expect(image).toBe('');
+  });
+
   it('gets similar recipes with lang', async () => {
     service.getSimilarRecipes(5).subscribe((recipes) => {
       expect(recipes).toEqual([]);
