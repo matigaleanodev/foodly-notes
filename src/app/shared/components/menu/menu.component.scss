@@ -3,12 +3,8 @@
 }
 
 .menu-header {
-  background: linear-gradient(
-    90deg,
-    var(--ion-color-primary),
-    var(--ion-color-secondary)
-  );
-  color: #fff;
+  background: var(--fn-menu-head-bg);
+  color: var(--fn-menu-head-text);
   padding: 1.25rem;
   padding-top: calc(1.25rem + env(safe-area-inset-top));
 }

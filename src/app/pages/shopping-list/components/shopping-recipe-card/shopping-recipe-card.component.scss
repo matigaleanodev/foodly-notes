@@ -1,12 +1,12 @@
 :host { display: block; }
-.ingredients-paper { position: relative; border-radius: 10px; overflow: hidden; background: #f6e6c8; color: #1f3a5f; }
-.paper-margin { position: absolute; inset: 0 auto 0 0; width: 24px; border-right: 2px solid #d44147; }
+.ingredients-paper { position: relative; border-radius: var(--fn-radius-md); overflow: hidden; background: var(--fn-paper); color: var(--fn-paper-ink); box-shadow: 0 0 0 1px var(--fn-paper-border); }
+.paper-margin { position: absolute; inset: 0 auto 0 0; width: 24px; border-right: 2px solid var(--fn-paper-margin); }
 .paper-content { padding: 1rem 1rem .5rem 40px; }
 .paper-title { font: 600 1.8rem/1.2 var(--ion-font-family-secondary); margin: 0; overflow-wrap: anywhere; }
 .paper-subtitle { font-size: 1rem; line-height: 1.5; }
 ul { list-style: none; padding: 0; margin: 0; }
-.paper-line { border-bottom: 1px solid #b3c4bb; }
-ion-checkbox { width: 100%; min-height: 48px; padding-block: .5rem; --size: 24px; --checkbox-background: #fff; --checkbox-background-checked: #2e7d32; --border-color: #526450; --border-color-checked: #2e7d32; --checkmark-color: #fff; --color: #1f3a5f; }
+.paper-line { border-bottom: 1px solid var(--fn-paper-line); }
+ion-checkbox { width: 100%; min-height: 48px; padding-block: .5rem; --size: 24px; --checkbox-background: var(--fn-paper-check-bg); --checkbox-background-checked: var(--fn-paper-check); --border-color: var(--fn-paper-check-border); --border-color-checked: var(--fn-paper-check); --checkmark-color: var(--fn-paper-check-mark); --color: var(--fn-paper-ink); }
 ion-checkbox::part(label) { white-space: normal; overflow: visible; overflow-wrap: anywhere; line-height: 1.6; }
 .paper-footer { padding: .5rem; display: flex; justify-content: flex-end; }
-.paper-footer ion-button { --color: #245e28; min-height: 44px; }
+.paper-footer ion-button { --color: var(--fn-action); min-height: 44px; }

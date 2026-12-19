@@ -1,12 +1,13 @@
 :host { display: block; }
-.hero-content { padding: 1.5rem 1.25rem; margin-bottom: 1rem; background: linear-gradient(90deg, var(--foodly-brand-start), var(--foodly-brand-end)); color: var(--foodly-brand-ink); }
+.hero-content { padding: 1.5rem 1.25rem; margin-bottom: 1rem; background: var(--fn-bar-bg); color: var(--fn-on-bar); }
 .hero-inner { max-width: 1160px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 2rem; }
 .hero-text { width: 100%; max-width: 680px; }
 p { margin: .5rem 0 1.25rem; line-height: 1.6; }
 form { display: flex; flex-wrap: wrap; gap: .5rem; }
 label { flex: 1; min-width: min(100%, 200px); }
-input { width: 100%; min-height: 48px; padding: .75rem 1rem; border: 2px solid #356c32; border-radius: 8px; color: #173419; background: #fff; }
-input::placeholder { color: #616161; opacity: 1; }
-input:focus-visible { outline-color: #173419; }
-.hero-illustration { width: 120px; height: 120px; display: none; }
+input { width: 100%; min-height: 48px; padding: .75rem 1rem; border: 2px solid var(--fn-field-border); border-radius: var(--fn-radius-sm); color: var(--fn-field-text); background: var(--fn-field-bg); }
+input::placeholder { color: var(--fn-field-placeholder); opacity: 1; }
+input:focus-visible { outline-color: var(--fn-focus-on-bar); }
+.hero-illustration { width: 120px; height: 120px; display: none; filter: var(--fn-bar-art-filter); }
+.foodly-button { box-shadow: inset 0 0 0 2px var(--fn-bar-ring); }
 @media (min-width: 768px) { .hero-illustration { display: block; } }

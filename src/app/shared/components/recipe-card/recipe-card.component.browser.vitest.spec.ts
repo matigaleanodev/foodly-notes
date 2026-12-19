@@ -130,4 +130,17 @@ describe('RecipeCardComponent (Vitest)', () => {
     expect(img().getAttribute('loading')).toBe('eager');
     expect(img().getAttribute('fetchpriority')).toBe('high');
   });
+  it('F-12: heart is outline and primary when unsaved, filled and tertiary when saved', () => {
+    const button = () => fixture.nativeElement.querySelector('.recipe-card-actions ion-button') as HTMLIonButtonElement;
+    const icon = () => (button().querySelector('ion-icon') as HTMLIonIconElement).name;
+    expect(icon()).toBe('heart-outline');
+    expect(button().color).toBe('primary');
+
+    favoritesServiceMock.isFavorite.mockReturnValue(true);
+    fixture.componentRef.setInput('recipe', { ...recipeMock });
+    fixture.detectChanges();
+
+    expect(icon()).toBe('heart');
+    expect(button().color).toBe('tertiary');
+  });
 });
