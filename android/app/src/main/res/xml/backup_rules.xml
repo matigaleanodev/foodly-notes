@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!--
+  Android 11 o menor (android:fullBackupContent). Respaldo selectivo: al haber
+  <include>, solo se copia lo incluido; el resto (shared prefs, bases, cache,
+  cookies, Local/Session Storage, tokens) queda fuera.
+  Incluido: IndexedDB del WebView (origen https://localhost), donde
+  @ionic/storage-angular guarda FAVORITOS y SHOPPING_LIST (tambien theme, lang y
+  la receta diaria, que comparten la misma base y no se pueden separar).
+  Limite: el respaldo en la nube requiere Auto Backup activo del usuario; no se
+  verifico en dispositivo.
+-->
+<full-backup-content>
+    <include domain="root" path="app_webview/Default/IndexedDB" />
+</full-backup-content>

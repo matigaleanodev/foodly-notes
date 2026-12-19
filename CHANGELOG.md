@@ -12,4 +12,6 @@ Las notas de cada versión publicada van en una sección `## X.Y.Z`.
 - Nuevos recursos de marca: iconos, splash e iconos adaptativos con versión monocromática.
 - Mejoras de accesibilidad, contraste y navegación.
 - Las recetas sin imagen ya se pueden guardar como favoritas.
-- Seguridad: dependencias actualizadas, encabezados de seguridad en la web y copia de seguridad de Android desactivada.
+- Seguridad: dependencias actualizadas, encabezados de seguridad y Content-Security-Policy en la web.
+- Copia de seguridad selectiva de Android: favoritos y lista de compras se conservan al cambiar de teléfono.
+- Quicksand y Caveat se sirven desde la propia app, sin Google Fonts.
