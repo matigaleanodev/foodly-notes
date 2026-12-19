@@ -3,6 +3,7 @@ import { IonButton, IonIcon } from '@ionic/angular';
 import { TranslatePipe } from '@shared/translate/translate-pipe';
 import { addIcons } from 'ionicons';
 import {
+  heart,
   heartOutline,
   leafOutline,
   repeatOutline,
@@ -32,6 +33,7 @@ export class RecipeMetaComponent {
   constructor() {
     addIcons({
       repeatOutline,
+      heart,
       heartOutline,
       leafOutline,
       restaurantOutline,
