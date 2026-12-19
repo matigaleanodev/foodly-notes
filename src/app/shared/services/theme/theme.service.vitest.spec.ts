@@ -3,10 +3,13 @@ import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
 
 import { ThemeService } from './theme.service';
 import { StorageService } from '../storage/storage.service';
+import { SystemBarsService } from '../system-bars/system-bars.service';
 
 describe('ThemeService (Vitest)', () => {
   let service: ThemeService;
   let storage: StorageServiceMock;
+
+  const systemBars = { apply: vi.fn() };
 
   const matchMediaMock = {
     matches: false,
@@ -28,6 +31,7 @@ describe('ThemeService (Vitest)', () => {
   beforeEach(async () => {
     matchMediaMock.matches = false;
     matchMediaMock.addEventListener.mockClear();
+    systemBars.apply.mockClear();
 
     Object.defineProperty(window, 'matchMedia', {
       configurable: true,
@@ -39,6 +43,7 @@ describe('ThemeService (Vitest)', () => {
       providers: [
         ThemeService,
         { provide: StorageService, useClass: StorageServiceMock },
+        { provide: SystemBarsService, useValue: systemBars },
       ],
     }).compileComponents();
 
@@ -65,6 +70,14 @@ describe('ThemeService (Vitest)', () => {
     expect(
       document.documentElement.classList.contains('ion-palette-dark'),
     ).toBe(true);
+  });
+
+  it('syncs the system bars with the resolved theme', () => {
+    service.setTheme('dark');
+    expect(systemBars.apply).toHaveBeenLastCalledWith('dark');
+
+    service.setTheme('light');
+    expect(systemBars.apply).toHaveBeenLastCalledWith('light');
   });
 
   it('applies light theme when explicitly set', () => {
