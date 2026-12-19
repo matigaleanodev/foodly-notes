@@ -95,6 +95,8 @@ jobs:
       # Incluye la verificación de tipos de TypeScript y de las plantillas.
       - name: Build
         run: npm run build
+      - name: Hash de la CSP
+        run: node scripts/check-csp-hash.mjs
 
   verify:
     needs: [branch-policy, checks]

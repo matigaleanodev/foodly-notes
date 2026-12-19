@@ -195,7 +195,7 @@ Firebase Hosting sends it from `firebase.json` (rule `**`, next to the other sec
 - `img-src 'self' data: https://img.spoonacular.com https://spoonacular.com`: recipe images come from the API as Spoonacular URLs (`img.spoonacular.com`; `spoonacular.com` covers the legacy `recipeImages` path); `data:` is kept for Ionic's embedded SVG backgrounds.
 - `object-src 'none'`, `base-uri 'self'`, `form-action 'self'`, `frame-ancestors 'none'` (same intent as `X-Frame-Options: DENY`).
 
-A new image or API host must be added to the policy. The Android app loads the bundle locally (`https://localhost`), so this header does not apply there and no CSP `<meta>` is added: it was not verified in the WebView and a wrong one would break the app without a way to hotfix it.
+A new image or API host must be added to the policy. The Android app loads the bundle locally (`https://localhost`), so this header does not apply there and no CSP `<meta>` is added: it was not verified in the WebView and a wrong one would break the app without a way to hotfix it. CI runs `node scripts/check-csp-hash.mjs` after the build and fails if the inline script hash is stale.
 
 ---
 
