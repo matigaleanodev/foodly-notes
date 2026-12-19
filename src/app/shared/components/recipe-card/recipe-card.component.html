@@ -1,6 +1,6 @@
 <ion-card class="recipe-card">
   <button type="button" class="recipe-open" [attr.aria-label]="('xVerReceta' | translate) + ': ' + recipe().title" (click)="toRecipeDetail($event)">
-    <img class="recipe-card-image" [src]="recipeImageUrl()" alt="" loading="lazy" (error)="onImageError($event)" />
+    <img class="recipe-card-image" [src]="recipeImageUrl()" alt="" [attr.loading]="priority() ? 'eager' : 'lazy'" [attr.fetchpriority]="priority() ? 'high' : null" (error)="onImageError($event)" />
     <h2 class="recipe-card-title">{{ recipe().title }}</h2>
   </button>
   <div class="recipe-card-actions">

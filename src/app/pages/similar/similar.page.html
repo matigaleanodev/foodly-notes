@@ -31,6 +31,7 @@
       <ion-col size="12" sizeSm="6" sizeMd="4" sizeLg="3">
         <app-recipe-card
           [recipe]="recipe"
+          [priority]="$first"
           (toggleFavorite)="toggleFavorite($event)"
           (similarRecipes)="toSimilarRecipes($event)"
           (recipeDetail)="detalleReceta($event)"

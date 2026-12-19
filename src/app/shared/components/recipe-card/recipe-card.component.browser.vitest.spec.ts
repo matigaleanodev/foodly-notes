@@ -119,4 +119,15 @@ describe('RecipeCardComponent (Vitest)', () => {
     });
   });
 
+  it('F-21: only the priority card loads eagerly with high fetch priority', () => {
+    const img = () => fixture.nativeElement.querySelector('img') as HTMLImageElement;
+    expect(img().getAttribute('loading')).toBe('lazy');
+    expect(img().getAttribute('fetchpriority')).toBeNull();
+
+    fixture.componentRef.setInput('priority', true);
+    fixture.detectChanges();
+
+    expect(img().getAttribute('loading')).toBe('eager');
+    expect(img().getAttribute('fetchpriority')).toBe('high');
+  });
 });
