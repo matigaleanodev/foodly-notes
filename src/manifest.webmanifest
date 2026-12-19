@@ -1,4 +1,8 @@
 {
+  "name": "Foodly Notes",
+  "short_name": "Foodly Notes",
+  "theme_color": "#46523a",
+  "background_color": "#e8dcc8",
   "icons": [
     {
       "src": "assets/icons/icon-48.webp",
