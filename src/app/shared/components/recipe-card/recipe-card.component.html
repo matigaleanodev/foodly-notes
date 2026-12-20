@@ -7,10 +7,10 @@
     </h2>
   </button>
   <div class="recipe-card-actions">
-    <ion-button class="foodly-outline" fill="outline" [color]="isFavorite() ? 'tertiary' : 'primary'" [attr.aria-label]="((isFavorite() ? 'xGuardada' : 'xGuardar') | translate) + ': ' + recipe().title" [attr.aria-pressed]="isFavorite()" (click)="toggleFavoriteState($event)">
+    <ion-button class="foodly-quiet" fill="clear" color="tertiary" [attr.aria-label]="((isFavorite() ? 'xGuardada' : 'xGuardar') | translate) + ': ' + recipe().title" [attr.aria-pressed]="isFavorite()" (click)="toggleFavoriteState($event)">
       <ion-icon slot="start" [name]="isFavorite() ? 'heart' : 'heart-outline'" aria-hidden="true" />{{ (isFavorite() ? 'xGuardada' : 'xGuardar') | translate }}
     </ion-button>
-    <ion-button class="foodly-outline" fill="outline" [attr.aria-label]="('xSimilares' | translate) + ': ' + recipe().title" (click)="toSimilarRecipes($event)">
+    <ion-button class="foodly-quiet" fill="clear" [attr.aria-label]="('xSimilares' | translate) + ': ' + recipe().title" (click)="toSimilarRecipes($event)">
       <ion-icon slot="start" name="repeat" aria-hidden="true" />{{ 'xSimilares' | translate }}
     </ion-button>
   </div>

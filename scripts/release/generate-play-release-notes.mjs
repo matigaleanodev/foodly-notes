@@ -28,17 +28,17 @@ function buildNotes(locale) {
     "en-US": [
       `What's new in ${versionName}`,
       "",
-      "- New olive look with a dark theme, a recipe notebook, and better accessibility and navigation.",
+      "- Cleaner header, borderless buttons and more watermelon pink accents, plus a new serif font for the info pages.",
     ].join("\n"),
     "es-419": [
       `Novedades de ${versionName}`,
       "",
-      "- Nuevo diseño en tonos oliva con tema oscuro, cuaderno de recetas y mejor accesibilidad y navegación.",
+      "- Encabezado más limpio, botones sin bordes, más toques de rosa sandía y nueva tipografía serif en las páginas informativas.",
     ].join("\n"),
     "es-US": [
       `Novedades de ${versionName}`,
       "",
-      "- Nuevo diseño en tonos oliva con tema oscuro, cuaderno de recetas y mejor accesibilidad y navegación.",
+      "- Encabezado más limpio, botones sin bordes, más toques de rosa sandía y nueva tipografía serif en las páginas informativas.",
     ].join("\n"),
   };
 

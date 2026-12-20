@@ -15,10 +15,9 @@
   // Barra superior y navegación (30 %)
   --fn-bar-bg: #5e6b4e;
   --fn-brand-band: linear-gradient(90deg, var(--fn-action), var(--fn-bar-bg));
-  --fn-band-divider: color-mix(in srgb, var(--fn-on-bar) 24%, transparent);
   --fn-on-bar: #fff8e9; // 5,38:1 sobre la barra
   --fn-focus-on-bar: #fff8e9;
-  --fn-bar-ring: var(--fn-on-bar); // aro de botones sobre la barra (el botón oliva casi iguala la barra)
+  --fn-action-on-bar: #28301e; // botón oliva sobre el hero: más profundo que la banda (2,4:1), sin aro
   --fn-tab-indicator: var(--fn-accent); // marca de la tab activa; no depende solo del color
   --fn-nav-bg: var(--fn-brand-band);
   --fn-nav-text: var(--fn-on-bar);
@@ -101,6 +100,7 @@
   --fn-action-hover: #566548;
   --fn-on-action: #f4ebd6;
   --fn-action-edge: #8e9a74; // contorno de los botones sólidos
+  --fn-action-on-bar: var(--fn-action);
   --fn-focus: #c5d3a5;
 
   --fn-accent-text: #ff8fa9;
