@@ -1,4 +1,4 @@
-// Tipografías autoalojadas (variable, subset latin: cubre es-AR y en). Licencias OFL en assets/fonts/.
+// Tipografías autoalojadas (subset latin: cubre es-AR y en; Lora solo en peso 700, para títulos de páginas informativas). Licencias OFL en assets/fonts/.
 @font-face {
   font-family: "Quicksand";
   font-style: normal;
@@ -13,4 +13,12 @@
   font-weight: 400 700;
   font-display: swap;
   src: url("/assets/fonts/caveat-latin-wght-normal.woff2") format("woff2");
+}
+
+@font-face {
+  font-family: "Lora";
+  font-style: normal;
+  font-weight: 700;
+  font-display: swap;
+  src: url("/assets/fonts/lora-latin-700-normal.woff2") format("woff2");
 }

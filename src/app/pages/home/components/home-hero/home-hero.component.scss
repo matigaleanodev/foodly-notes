@@ -43,7 +43,8 @@ input {
 
 input::placeholder { color: var(--fn-field-placeholder); opacity: 1; }
 form :focus-visible { outline-color: var(--fn-focus-on-bar); }
-form .foodly-button { box-shadow: inset 0 0 0 2px var(--fn-bar-ring); }
+form .foodly-button { box-shadow: inset 0 0 0 1px var(--fn-action-edge); background: var(--fn-action-on-bar); }
+form .foodly-button:active { background: var(--fn-action-hover); }
 
 @media (min-width: 768px) {
   .hero-content { padding-block: 1.5rem; }

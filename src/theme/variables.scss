@@ -11,6 +11,9 @@
     "Caveat", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto,
     "Helvetica Neue", Arial, sans-serif;
 
+  // Serif de los títulos de las páginas informativas (About, Términos, Privacidad).
+  --fn-font-serif: "Lora", Georgia, "Times New Roman", serif;
+
   scrollbar-width: thin;
   scrollbar-color: var(--fn-scroll) transparent;
 
@@ -24,7 +27,7 @@
   --ion-tab-bar-background: var(--fn-surface);
   --ion-tab-bar-border-color: var(--fn-border-subtle);
   --ion-tab-bar-color: var(--fn-text-muted);
-  --ion-tab-bar-color-selected: var(--fn-brand-text);
+  --ion-tab-bar-color-selected: var(--fn-accent-text);
   --ion-border-color: var(--fn-border-subtle);
 
   // primary = acción; secondary = barra; tertiary = acento (texto). Los contrastes de cada
