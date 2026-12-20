@@ -31,7 +31,6 @@ ion-header.header-md { box-shadow: none; }
 .foodly-notes-gradient {
   --background: var(--fn-brand-band);
   --color: var(--fn-on-bar);
-  border-bottom: 1px solid var(--fn-band-divider);
 
   ion-back-button, ion-menu-button { --color: var(--fn-on-bar); }
   :focus-visible { outline-color: var(--fn-focus-on-bar); }
@@ -116,7 +115,8 @@ ion-grid.recipe-list {
 
 .legal-wrapper { max-width: 76ch; margin-inline: auto; padding: 1.5rem var(--fn-page-gutter) 2rem; }
 .legal-section { margin-block-end: 1.75rem; }
-.legal-section h2 { margin-block-end: .5rem; font-size: 1.125rem; font-weight: 700; }
+.legal-section h2 { margin-block-end: .5rem; font: 700 1.25rem/1.3 var(--fn-font-serif); }
+.legal-header ion-title { font-family: var(--fn-font-serif); font-weight: 700; }
 .legal-section p, .legal-section li { font-size: 1rem; line-height: 1.65; }
 .legal-section p { margin: 0; }
 .legal-section ul { margin: .5rem 0 0; padding-inline-start: 1.25rem; }
@@ -163,10 +163,9 @@ button, a, ion-button { touch-action: manipulation; }
 .foodly-button:active { background: var(--fn-action-hover); }
 .foodly-button:disabled { opacity: .58; cursor: default; }
 
-.foodly-outline {
+// Botones sin borde permanente (Guardar, Similares, menú, volver): el foco sigue visible por :focus-visible.
+.foodly-quiet {
   --border-radius: var(--fn-radius-sm);
-  --border-width: 1px;
-  --border-color: var(--fn-brand-text);
   --color: var(--fn-brand-text);
   --background-hover: var(--fn-brand-text);
   --background-activated: var(--fn-brand-text);
@@ -176,10 +175,20 @@ button, a, ion-button { touch-action: manipulation; }
   --background-focused-opacity: .08;
 }
 
-.foodly-notes-gradient :is(ion-menu-button, ion-back-button)::part(native),
-.desktop-nav ion-menu-button::part(native) {
-  box-shadow: inset 0 0 0 1px currentColor;
-  border-radius: var(--fn-radius-sm);
+// Acción de acento: rosa sandía sólido con texto oscuro.
+.foodly-accent {
+  --border-radius: var(--fn-radius-sm);
+  --background: var(--fn-accent);
+  --background-hover: color-mix(in srgb, var(--fn-accent) 82%, white);
+  --background-activated: color-mix(in srgb, var(--fn-accent) 82%, white);
+  --background-focused: color-mix(in srgb, var(--fn-accent) 82%, white);
+  --background-hover-opacity: 1;
+  --background-activated-opacity: 1;
+  --background-focused-opacity: 1;
+  --color: var(--fn-on-accent);
+  --color-hover: var(--fn-on-accent);
+  --color-activated: var(--fn-on-accent);
+  --color-focused: var(--fn-on-accent);
 }
 
 .recipe-summary { color: var(--fn-text); max-width: 75ch; }

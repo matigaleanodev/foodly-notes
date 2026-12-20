@@ -4,6 +4,13 @@ Las notas de cada versión publicada van en una sección `## X.Y.Z`.
 
 ## Sin publicar
 
+## 1.3.1
+
+- El encabezado y la cabecera de cada pantalla forman una sola superficie, sin línea divisoria.
+- Botones de menú, volver, Guardar y Similares sin borde permanente; el foco sigue visible.
+- Más rosa sandía: botón Ver receta, Guardar, pasos de preparación y pestaña activa.
+- Títulos de Sobre la app, Términos y Política de privacidad en Lora, autoalojada.
+
 ## 1.3.0
 
 - Nueva identidad visual MOCA: paleta oliva, tipografías, bordes y radios coherentes en toda la app.

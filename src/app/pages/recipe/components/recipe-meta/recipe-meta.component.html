@@ -1,8 +1,8 @@
 <div class="recipe-meta">
   <div class="meta-actions">
-    <ion-button class="foodly-outline" fill="outline" [color]="isFavorite() ? 'tertiary' : 'primary'" [attr.aria-pressed]="isFavorite()" (click)="toggleFavorite.emit()">
+    <ion-button class="foodly-quiet" fill="clear" color="tertiary" [attr.aria-pressed]="isFavorite()" (click)="toggleFavorite.emit()">
       <ion-icon slot="start" [name]="isFavorite() ? 'heart' : 'heart-outline'" aria-hidden="true" />{{ (isFavorite() ? 'xGuardada' : 'xGuardar') | translate }}
     </ion-button>
-    <ion-button class="foodly-outline" fill="outline" (click)="viewSimilar.emit()"><ion-icon slot="start" name="repeat-outline" aria-hidden="true" />{{ 'xSimilares' | translate }}</ion-button>
+    <ion-button class="foodly-quiet" fill="clear" (click)="viewSimilar.emit()"><ion-icon slot="start" name="repeat-outline" aria-hidden="true" />{{ 'xSimilares' | translate }}</ion-button>
   </div>
 </div>

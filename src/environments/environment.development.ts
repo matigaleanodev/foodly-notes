@@ -1,5 +1,5 @@
 export const environment = {
   API_URL: 'http://localhost:3000/api',
-  appVersion: '1.3.0',
+  appVersion: '1.3.1',
   appStage: 'xDesarrollo',
 };
