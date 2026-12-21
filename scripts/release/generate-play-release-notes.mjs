@@ -28,17 +28,17 @@ function buildNotes(locale) {
     "en-US": [
       `What's new in ${versionName}`,
       "",
-      "- Cleaner header, borderless buttons and more watermelon pink accents, plus a new serif font for the info pages.",
+      "- Maintenance improvements.",
     ].join("\n"),
     "es-419": [
       `Novedades de ${versionName}`,
       "",
-      "- Encabezado más limpio, botones sin bordes, más toques de rosa sandía y nueva tipografía serif en las páginas informativas.",
+      "- Mejoras de mantenimiento.",
     ].join("\n"),
     "es-US": [
       `Novedades de ${versionName}`,
       "",
-      "- Encabezado más limpio, botones sin bordes, más toques de rosa sandía y nueva tipografía serif en las páginas informativas.",
+      "- Mejoras de mantenimiento.",
     ].join("\n"),
   };
 

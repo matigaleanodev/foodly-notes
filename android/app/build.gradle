@@ -14,9 +14,9 @@ android {
         applicationId "io.matiasgaleano.foodlynotes"
         minSdkVersion rootProject.ext.minSdkVersion
         targetSdkVersion rootProject.ext.targetSdkVersion
-        // Build number format base: MMmmpp -> 1.3.1 = 10301
-        versionCode releaseVersionCode ? releaseVersionCode.toInteger() : 10301
-        versionName releaseVersionName ?: "v1.3.1"
+        // Build number format base: MMmmpp -> 1.3.2 = 10302
+        versionCode releaseVersionCode ? releaseVersionCode.toInteger() : 10302
+        versionName releaseVersionName ?: "v1.3.2"
         testInstrumentationRunner "androidx.test.runner.AndroidJUnitRunner"
         aaptOptions {
              // Files and dirs to omit from the packaged assets dir, modified to accommodate modern web apps.

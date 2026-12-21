@@ -4,6 +4,8 @@ Las notas de cada versión publicada van en una sección `## X.Y.Z`.
 
 ## Sin publicar
 
+## 1.3.2
+
 - Diagrama interactivo de la arquitectura del sistema, en español e inglés, publicado en la web.
 
 ## 1.3.1
