@@ -4,8 +4,6 @@ Las notas de cada versión publicada van en una sección `## X.Y.Z`.
 
 ## Sin publicar
 
-- Diagrama interactivo de la arquitectura del sistema, en español e inglés, publicado en la web.
-
 ## 1.3.1
 
 - El encabezado y la cabecera de cada pantalla forman una sola superficie, sin línea divisoria.
