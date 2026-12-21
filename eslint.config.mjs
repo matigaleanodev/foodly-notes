@@ -1,7 +1,7 @@
 import angular from 'angular-eslint';
 
 export default [
-  { ignores: ['www/**', 'node_modules/**', '.angular/**'] },
+  { ignores: ['www/**', 'node_modules/**', '.angular/**', 'src/assets/architecture/**'] },
   ...angular.configs.tsRecommended.map(config => ({ ...config, files: ['src/**/*.ts'] })),
   {
     files: ['src/**/*.ts'],
