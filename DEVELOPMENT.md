@@ -197,8 +197,6 @@ Firebase Hosting sends it from `firebase.json` (rule `**`, next to the other sec
 
 A new image or API host must be added to the policy. The Android app loads the bundle locally (`https://localhost`), so this header does not apply there and no CSP `<meta>` is added: it was not verified in the WebView and a wrong one would break the app without a way to hotfix it. CI runs `node scripts/check-csp-hash.mjs` after the build and fails if the inline script hash is stale.
 
-The interactive architecture viewer (`src/assets/architecture/es.html` and `en.html`, served from `/assets/architecture/`) is a copy of the HTML Archify generates in `foodly-notes-platform` (`diagrams/rendered/`). The `/assets/architecture/**` rule, defined after `**`, replaces the CSP for that path only: Hosting applies the last matching rule. It allows its two inline scripts by hash, `data:` fonts, and `data:` and `blob:` images for export. When the diagram is regenerated, copy the HTML files and recompute those hashes. ESLint skips that folder.
-
 ---
 
 ## 📌 Notes
